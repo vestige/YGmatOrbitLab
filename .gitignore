@@ -1,0 +1,26 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# GMAT distribution cache (downloaded by tools/fetch-gmat.sh, ~400 MB)
+.cache/
+
+# GMAT run outputs (reference outputs live in gmat/reference/)
+gmat/output/*
+!gmat/output/.gitkeep
+
+# Python
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Node (Phase 2+)
+node_modules/
+frontend/dist/
+
+# Local env
+.env
+.env.*

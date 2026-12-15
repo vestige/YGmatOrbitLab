@@ -1,0 +1,30 @@
+# Mission 01-leo : 仮想低軌道衛星（Phase 1）
+# GMAT スクリプト gmat/scripts/01-leo.script の初期条件と一致させること（テストで検証）。
+
+id = "01-leo"
+title = "仮想 LEO 衛星の 24 時間軌道解析"
+phase = 1
+gmat_script = "gmat/scripts/01-leo.script"
+
+[spacecraft]
+name = "LeoSat"
+id = "YGOL-LEO-01"
+mass_kg = 100.0
+
+[initial_orbit]
+epoch_utc = "2026-01-01T00:00:00.000"
+coordinate_system = "EarthMJ2000Eq"
+altitude_km = 500.0          # 赤道半径 6378.1363 km 基準の高度
+inclination_deg = 51.6
+eccentricity = 0.0
+raan_deg = 0.0
+aop_deg = 0.0
+true_anomaly_deg = 0.0
+
+[simulation]
+duration_s = 86400.0
+ephemeris_step_s = 60.0
+
+[outputs]
+oem = ["01-leo_LeoSat.oem", "01-leo_LeoSatTwoBody.oem"]
+reports = ["01-leo_LeoSat_report.txt", "01-leo_LeoSatTwoBody_report.txt"]
