@@ -17,9 +17,12 @@ npm test               # 単体テスト。Cesium で読んだ位置が GMAT の
 | `src/components/Status.tsx` | 6 段階の状態を記号と文字で表示する |
 | `src/lib/cesiumViewer.ts` | ion を使わない Viewer の作成、CZML の読み込み、衛星の色とラベルの設定、慣性系カメラ |
 | `src/lib/satelliteState.ts` | 衛星の位置（FIXED）から、緯度・経度・高度と慣性系での速さを求める |
+| `src/lib/stars.ts` | 3 等星までの星（Yale 輝星星表 BSC5、173 個）と星の名前を、慣性系 (ICRF) の方向に描く。Cesium 同梱の星空に重ねる |
+| `src/data/starNames.ts` | 名前を表示する星（2.0 等以上と北極星、48 個）と、その日本語の呼び名 |
+| `src/data/bright-stars.json` | `make stars` で生成した星の一覧（コミット済み） |
 | `src/lib/timeFormat.ts` | 時刻の表記（`2026-11-16 09:30:00 UTC`）と、日時の入力の読み取り |
 | `src/App.tsx` | 画面の構成。上：状態バーとナビゲーション、左：表示の設定、中央：3D 表示、右：衛星の状態、下：時刻の操作 |
 | `e2e/ui-rules.spec.ts` | 画面ルールの e2e テスト。確認用の画像を `test-results/screens/` に保存する |
 | `public/data/*.czml` | `make czml` で生成する（Git 管理外） |
 
-URL パラメータ `?t=<開始からの経過秒>&view=inertial&play=1&theme=light` で、表示の状態を指定して開けます。
+URL パラメータ `?t=<開始からの経過秒>&view=inertial&play=1&theme=light&stars=0&starNames=0` で、表示の状態を指定して開けます。

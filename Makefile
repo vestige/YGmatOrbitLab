@@ -56,6 +56,11 @@ reference: ## gmat/output/$(MISSION) の OEM/レポートを参照出力 gmat/re
 czml: ## GMAT の OEM から CZML を生成 (MISSION=01-leo, GMAT_SOURCE=reference|output)
 	$(UV) run python -m app.cli czml $(MISSION) --source $(GMAT_SOURCE) --out ../$(CZML)
 
+.PHONY: stars
+stars: ## Yale 輝星星表 (BSC5) から 3 等星までの星を抽出 (frontend/src/data/bright-stars.json。生成物はコミット済み)
+	tools/fetch-bsc5.sh
+	$(UV) run python -m app.cli stars --catalog ../.cache/bsc5/catalog.gz --max-vmag 3.0 --out ../$(FRONTEND)/src/data/bright-stars.json
+
 .PHONY: frontend
 frontend: czml ## CesiumJS フロントエンドの開発サーバを起動 (http://localhost:5173)
 	$(NPM) run dev

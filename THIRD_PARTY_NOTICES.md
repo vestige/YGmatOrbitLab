@@ -12,6 +12,7 @@ YGmatOrbitLab 独自のコードは MIT ライセンスです（[LICENSE](LICENS
 | NASA GMAT | R2026a | Apache-2.0（NASA Docket GSC-19468-1） | 公式の配布物を利用者が SourceForge から取得し、ローカルでコンテナイメージをビルドする | 同梱物：wxWidgets、TSPlot、SOFA、Apache Xerces、JPL SPICE、OpenFramesInterface、Boost、f2c、MSISE-90、NRLMSISE-00、IRI 2007、惑星画像（JPL / USGS ほか）。それぞれのライセンスは GMAT の配布物に従う |
 | Ubuntu（コンテナのベースイメージ） | 24.04 | 各パッケージのライセンス | `ubuntu:24.04` | — |
 | Yamcs（Phase 5 以降） | 5.14.x（予定） | **AGPL-3.0** | 改変しない独立したサービスとして実行する（ADR-0005） | — |
+| Yale Bright Star Catalogue（BSC5）| 5th Revised Ed. | 正式なライセンス文なし（§6 の L-7） | `tools/fetch-bsc5.sh` で CDS/ADC の V/50 を取得し、3 等星までの 173 個の位置と等級だけを `frontend/src/data/bright-stars.json` に抽出してコミットする（かんむり座 T 星は回帰新星で、星表の等級が増光時の値のため除く）。静的 Web 版に含まれる。画面に表示する星の名前（`frontend/src/data/starNames.ts`）は、一般的な呼び名を本プロジェクトでカタカナにしたもので、星表には含まれない | 出典：Hoffleit, D. & Warren Jr., W.H. 1991, The Bright Star Catalogue, 5th Revised Ed., Yale University Observatory。CDS（Strasbourg）の VizieR カタログ V/50 から取得 |
 | CesiumJS | 1.148.1 | Apache-2.0 | npm の依存関係（§3 を参照） | 同梱の Natural Earth II の画像はパブリックドメイン（cesium パッケージの LICENSE.md で確認）。静的 Web 版のビルド結果に含まれる |
 
 ## 2. Python の依存ライブラリ（`backend/uv.lock` で固定）
@@ -81,3 +82,4 @@ YGmatOrbitLab 独自のコードは MIT ライセンスです（[LICENSE](LICENS
 | L-4 | ~~Natural Earth II の画像の利用条件~~ | **解決済み**：cesium パッケージの LICENSE.md によるとパブリックドメイン | Phase 2 |
 | L-5 | ~~静的 Web 版を GitHub Pages で公開するかどうか~~ | **解決済み**：公開する（2026-12-15 に決定）。main へのマージで公開する | Phase 2 |
 | L-6 | Astro UXDS のパッケージ。`@astrouxds/tokens` 1.14.0 には、npm にも GitHub のリポジトリにもライセンスの表記がありません（表記がないものは、原則として利用・再配布の許諾がないものとして扱う）。`@astrouxds/astro-web-components` 8.0.1 は Rocket Communications 独自の条件です（米国内ではパブリックドメイン、それ以外では著作権表示と保証の否認を残すことを条件に無償で利用できる。利用者側の補償（indemnify）の条項を含む）。 | どちらも取り込まない。画面は、同じ役割の CSS 変数と状態の記号を自前で用意して満たす。取り込む場合は、tokens のライセンスを Rocket Communications に確認し、web components の補償条項を受け入れるかを判断する | 取り込みを検討するとき |
+| L-7 | ~~3 等星までの星に使う星表~~ | **解決済み**：Yale 輝星星表（BSC5）を使う（2026-12-15 に決定）。Yale による正式なライセンス文はない。NASA HEASARC 版（BSC5P）は data.gov で米国政府著作物として登録されており、CDS は出典を示せば再配布してよいと回答している（Debian の yale パッケージの記録）。位置と等級だけを抽出し、出典をこのファイルに記載する。Hipparcos 星表は CC BY-NC 3.0 IGO（非商用）のため使わない | Phase 2 |

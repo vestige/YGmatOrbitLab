@@ -171,3 +171,33 @@ test("再生すると時刻が進む", async ({ page }) => {
   await expect(page.getByTestId("sim-time")).not.toHaveText(before ?? "", { timeout: 10_000 });
   await page.getByRole("button", { name: "停止" }).click();
 });
+
+test("3 等星までの星を ON/OFF できる", async ({ page }) => {
+  await openReady(page, "dark");
+  const toggle = page.getByTestId("toggle-stars");
+  await expect(toggle).toBeChecked();
+  await page.waitForTimeout(500);
+  const viewer = page.locator(".viewer canvas");
+  const withStars = await viewer.screenshot();
+  await toggle.uncheck();
+  await page.waitForTimeout(500);
+  const withoutStars = await viewer.screenshot();
+  expect(withStars.equals(withoutStars)).toBe(false);
+  await toggle.check();
+  await expect(toggle).toBeChecked();
+});
+
+test("星の名前を ON/OFF でき、星を消すと名前も選べなくなる", async ({ page }) => {
+  await openReady(page, "dark");
+  const names = page.getByTestId("toggle-star-names");
+  await expect(names).toBeChecked();
+  await page.waitForTimeout(500);
+  const viewer = page.locator(".viewer canvas");
+  const withNames = await viewer.screenshot();
+  await names.uncheck();
+  await page.waitForTimeout(500);
+  expect(withNames.equals(await viewer.screenshot())).toBe(false);
+  await names.check();
+  await page.getByTestId("toggle-stars").uncheck();
+  await expect(names).toBeDisabled();
+});

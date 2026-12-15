@@ -2,6 +2,8 @@
 
     uv run python -m app.cli czml 01-leo --source reference \
         --out ../frontend/public/data/01-leo.czml
+    uv run python -m app.cli stars --catalog ../.cache/bsc5/catalog.gz --max-vmag 3.0 \
+        --out ../frontend/src/data/bright-stars.json
 """
 
 from __future__ import annotations
@@ -13,6 +15,7 @@ from pathlib import Path
 from app.ephemeris.czml import SatelliteEphemerides, build_czml
 from app.ephemeris.oem import load_oem
 from app.missions import REPO_ROOT, load_mission
+from app.stars import read_catalog, stars_document
 
 GMAT_OUTPUT_DIRS = {
     "reference": REPO_ROOT / "gmat" / "reference",
@@ -45,6 +48,10 @@ def main(argv: list[str] | None = None) -> None:
     czml.add_argument("mission")
     czml.add_argument("--source", choices=sorted(GMAT_OUTPUT_DIRS), default="reference")
     czml.add_argument("--out", type=Path, required=True)
+    stars = sub.add_parser("stars", help="extract bright stars from the BSC5 catalog to JSON")
+    stars.add_argument("--catalog", type=Path, required=True)
+    stars.add_argument("--max-vmag", type=float, default=3.0)
+    stars.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
 
     if args.command == "czml":
@@ -52,6 +59,11 @@ def main(argv: list[str] | None = None) -> None:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(data, separators=(",", ":")))
         print(f"wrote {args.out} ({args.out.stat().st_size / 1e6:.2f} MB, {len(data)} packets)")
+    elif args.command == "stars":
+        document = stars_document(read_catalog(args.catalog, args.max_vmag), args.max_vmag)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(document, ensure_ascii=False, indent=1) + "\n")
+        print(f"wrote {args.out} ({len(document['stars'])} stars, V <= {args.max_vmag})")
 
 
 if __name__ == "__main__":

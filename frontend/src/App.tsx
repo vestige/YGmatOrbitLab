@@ -11,6 +11,7 @@ import {
   loadCzml,
 } from "./lib/cesiumViewer";
 import { distanceKm, type SatelliteState, satelliteStateAt } from "./lib/satelliteState";
+import { addStarField, type StarField } from "./lib/stars";
 import { formatElapsed, formatUtc, formatUtcInput, parseUtc } from "./lib/timeFormat";
 import { tokenColor } from "./lib/tokens";
 import { MISSIONS, type MissionEntry } from "./missions";
@@ -20,7 +21,7 @@ const SPEEDS = [1, 10, 60, 300, 1800];
 type Theme = "dark" | "light";
 const THEME_KEY = "ygmatorbitlab.theme";
 
-/** URL パラメータ: ?t=<開始からの経過秒>&view=inertial&play=1&theme=light（共有・動作確認用） */
+/** URL パラメータ: ?t=<開始からの経過秒>&view=inertial&play=1&theme=light&stars=0&starNames=0（共有・動作確認用） */
 const INITIAL = (() => {
   const params = new URLSearchParams(window.location.search);
   const t = Number(params.get("t"));
@@ -29,6 +30,8 @@ const INITIAL = (() => {
     elapsedS: Number.isFinite(t) && t > 0 ? t : 0,
     inertialView: params.get("view") === "inertial",
     play: params.get("play") === "1",
+    showStars: params.get("stars") !== "0",
+    showStarNames: params.get("starNames") !== "0",
     theme: (theme === "light" ? "light" : "dark") as Theme,
   };
 })();
@@ -59,6 +62,7 @@ export default function App() {
   const viewerRef = useRef<Viewer | null>(null);
   const entitiesRef = useRef<Map<string, Entity>>(new Map());
   const cameraListenerRef = useRef<(() => void) | null>(null);
+  const starFieldRef = useRef<StarField | null>(null);
 
   const [theme, setTheme] = useState<Theme>(INITIAL.theme);
   const [mission, setMission] = useState<MissionEntry | undefined>(MISSIONS[0]);
@@ -69,6 +73,8 @@ export default function App() {
   const [showOrbit, setShowOrbit] = useState(true);
   const [showGroundTrack, setShowGroundTrack] = useState(true);
   const [inertialView, setInertialView] = useState(INITIAL.inertialView);
+  const [showStars, setShowStars] = useState(INITIAL.showStars);
+  const [showStarNames, setShowStarNames] = useState(INITIAL.showStarNames);
   const [visible, setVisible] = useState<Record<string, boolean>>({});
   const [snapshot, setSnapshot] = useState<Snapshot | null>(null);
   const [jumpText, setJumpText] = useState("");
@@ -86,7 +92,15 @@ export default function App() {
     if (!containerRef.current) return;
     const viewer = createViewer(containerRef.current);
     viewerRef.current = viewer;
+    starFieldRef.current = addStarField(viewer, {
+      point: tokenColor("--color-canvas-star"),
+      labelText: tokenColor("--color-canvas-star-label"),
+      labelOutline: tokenColor("--color-canvas-label-outline"),
+      font: '16px "Noto Sans JP", sans-serif',
+    });
     return () => {
+      starFieldRef.current?.destroy();
+      starFieldRef.current = null;
       viewer.destroy();
       viewerRef.current = null;
     };
@@ -179,6 +193,11 @@ export default function App() {
       if (track) track.show = on && showGroundTrack;
     }
   }, [visible, showOrbit, showGroundTrack, mission, load]);
+
+  // 3 等星までの星
+  useEffect(() => {
+    starFieldRef.current?.setShow(showStars, showStarNames);
+  }, [showStars, showStarNames]);
 
   // 慣性系カメラ
   useEffect(() => {
@@ -341,6 +360,29 @@ export default function App() {
               onChange={(e) => setShowGroundTrack(e.target.checked)}
             />
             <span>地上軌跡 24 時間</span>
+          </label>
+        </section>
+
+        <section>
+          <h2>星</h2>
+          <label className="check">
+            <input
+              type="checkbox"
+              data-testid="toggle-stars"
+              checked={showStars}
+              onChange={(e) => setShowStars(e.target.checked)}
+            />
+            <span>3 等星までの星</span>
+          </label>
+          <label className="check">
+            <input
+              type="checkbox"
+              data-testid="toggle-star-names"
+              checked={showStarNames}
+              disabled={!showStars}
+              onChange={(e) => setShowStarNames(e.target.checked)}
+            />
+            <span>星の名前</span>
           </label>
         </section>
 

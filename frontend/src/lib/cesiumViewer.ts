@@ -44,6 +44,8 @@ export function createViewer(container: HTMLElement): Viewer {
     selectionIndicator: false,
     animation: false,
     timeline: false,
+    // 高解像度ディスプレイでも文字（衛星・星の名前）がにじまないよう、端末の解像度で描く
+    useBrowserRecommendedResolution: false,
   });
   viewer.scene.globe.enableLighting = false;
   return viewer;

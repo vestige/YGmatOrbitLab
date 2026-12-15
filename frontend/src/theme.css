@@ -34,6 +34,8 @@
    * Cesium の色は描画時にこの変数から解決する（src/lib/tokens.ts）。
    */
   --color-canvas-space: #000000;
+  --color-canvas-star: #fff6d8;
+  --color-canvas-star-label: #f2e6b8;
   --color-canvas-satellite-1: #3fd0d4;
   --color-canvas-satellite-2: #c4a8ff;
   --color-canvas-label-text: #ffffff;
