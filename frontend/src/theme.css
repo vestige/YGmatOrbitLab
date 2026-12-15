@@ -1,0 +1,91 @@
+/*
+ * 画面の色・間隔・角丸のトークン。
+ * 画面のスタイルはここで定義した変数だけを使う。
+ *
+ * 変数名は Astro UXDS のトークン名の考え方（status 6 段階、background / text / border）に合わせているが、
+ * 値は本プロジェクトで定めたもの。@astrouxds/tokens はライセンス表記がないため、
+ * 判断が出るまで取り込まない（THIRD_PARTY_NOTICES.md の L-6）。
+ */
+
+:root {
+  /* 間隔: 4 / 8 / 16 / 24 / 32 / 48 px のみ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+
+  --radius-base: 4px;
+  --border-width: 1px;
+
+  /* 文字: 本文 16px、表とラベルは 14px 以上 */
+  --font-family-base: "Noto Sans JP", system-ui, sans-serif;
+  --font-family-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --font-size-body: 16px;
+  --font-size-small: 14px;
+  --font-size-heading: 18px;
+  --font-size-title: 20px;
+  --line-height-body: 1.7;
+  --line-height-compact: 1.5;
+
+  /*
+   * Cesium の 3D 表示は宇宙空間（黒）と地球画像の上に描くため、テーマに関係なく同じ色を使う。
+   * Cesium の色は描画時にこの変数から解決する（src/lib/tokens.ts）。
+   */
+  --color-canvas-space: #000000;
+  --color-canvas-satellite-1: #3fd0d4;
+  --color-canvas-satellite-2: #c4a8ff;
+  --color-canvas-label-text: #ffffff;
+  --color-canvas-label-outline: #000000;
+}
+
+/* ダークテーマ（既定） */
+:root,
+.theme-dark {
+  color-scheme: dark;
+  --color-background-base: #0f1620;
+  --color-background-surface: #1a2633;
+  --color-background-surface-raised: #24354a;
+  --color-background-selected: #1f4470;
+  --color-background-overlay: rgba(15, 22, 32, 0.92);
+  --color-border: #4a5f78;
+  --color-border-strong: #8aa0b8;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #d3dae3;
+  --color-text-interactive: #7cc0ff;
+  --color-interactive: #4da6ff;
+  --color-interactive-text-on: #0b1520;
+  --color-focus: #9fd3ff;
+
+  --color-status-critical: #ff4d4d;
+  --color-status-serious: #ffa630;
+  --color-status-caution: #f4e04d;
+  --color-status-normal: #5ad65a;
+  --color-status-standby: #47c6f0;
+  --color-status-off: #9aa3ad;
+}
+
+.theme-light {
+  color-scheme: light;
+  --color-background-base: #e9edf2;
+  --color-background-surface: #ffffff;
+  --color-background-surface-raised: #f3f5f8;
+  --color-background-selected: #d4e6fb;
+  --color-background-overlay: rgba(255, 255, 255, 0.95);
+  --color-border: #8794a3;
+  --color-border-strong: #4d5967;
+  --color-text-primary: #1a1f26;
+  --color-text-secondary: #39424e;
+  --color-text-interactive: #0b5cad;
+  --color-interactive: #1667c4;
+  --color-interactive-text-on: #ffffff;
+  --color-focus: #0b5cad;
+
+  --color-status-critical: #d92626;
+  --color-status-serious: #db7c00;
+  --color-status-caution: #c9a800;
+  --color-status-normal: #23a023;
+  --color-status-standby: #1591c4;
+  --color-status-off: #6c7480;
+}

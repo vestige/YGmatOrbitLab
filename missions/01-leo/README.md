@@ -86,8 +86,29 @@ make test-gmat                # 実行結果を理論値と比較
 | ファイル | 内容 |
 |---|---|
 | `01-leo_LeoSat.oem`, `01-leo_LeoSatTwoBody.oem` | CCSDS OEM v1.0（EME2000、UTC、60 秒間隔、1441 点） |
+| `01-leo_*_ICRF.oem`, `01-leo_*_Fixed.oem` | 同じ伝播結果を ICRF と地球固定系（`REF_FRAME = TDR`）で出力したもの。CesiumJS の表示に使う（Phase 2） |
 | `01-leo_LeoSat_report.txt`, `01-leo_LeoSatTwoBody_report.txt` | 位置・速度・高度・緯度経度・軌道要素・周期・質量（CSV） |
 | `console.log`, `GmatLog.txt` | 実行ログ |
+
+## CesiumJS で見る（Phase 2）
+
+```bash
+make frontend   # GMAT の OEM から CZML を生成し、http://localhost:5173 で開く
+```
+
+| 画面での表示 | もとになる GMAT の出力 | CZML の座標系 |
+|---|---|---|
+| 衛星の点、緯度・経度・高度 | `01-leo_*_Fixed.oem`（EarthFixed） | `FIXED` |
+| 1 周分の軌道の線 | `01-leo_*_ICRF.oem`（EarthICRF） | `INERTIAL` |
+| 地上軌跡（24 時間） | `01-leo_*_Fixed.oem` を WGS84 の緯度経度に変換したもの | — |
+| 慣性系での速さ | ICRF の速度ベクトルの大きさ | CZML の独自プロパティ |
+
+観察してほしい点です。
+
+- 再生すると、赤（JGM-2 モデル）と緑（二体問題）の距離が少しずつ広がります。24 時間後には 980 km になります。
+- 「慣性系から見る」をオンにすると、軌道面がほぼ固定され、地球がその下で自転する様子が見えます。
+- 地上軌跡は、地球が自転するため 1 周ごとに西へ約 24° ずつずれます。
+- 「ICRF 変換差」（約 30〜40 m）は、Cesium が EOP を使わずに慣性系から地球固定系へ変換したときの誤差です（[座標系・時刻系・単位](../../docs/coordinates-and-time.md)）。
 
 ## GMAT GUI での操作手順（macOS、初心者向け）
 

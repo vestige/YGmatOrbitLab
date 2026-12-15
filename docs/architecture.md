@@ -73,8 +73,10 @@ flowchart LR
 | 用語 | GMAT での名前 | CCSDS OEM での名前 | Cesium / CZML での名前 | 本プロジェクトでの扱い |
 |---|---|---|---|---|
 | J2000 平均赤道座標系（慣性系） | `EarthMJ2000Eq` | `EME2000` | （直接は対応しない） | GMAT の出力の基準 |
-| ICRF / GCRF（慣性系） | `EarthICRF` | `ICRF` / `GCRF` | `INERTIAL` | EME2000 との差はフレームバイアス（LEO で 1 m 弱）。Phase 2 で扱いを決める |
-| 地球固定系（ECEF） | `EarthFixed`（IAU-1980 系 + EOP） | `ITRF` 系 | `FIXED` | 実装は系ごとに異なるため、精度の評価が必要 |
+| ICRF / GCRF（慣性系） | `EarthICRF` | `ICRF` | `INERTIAL` | EME2000 との差はフレームバイアス（01-leo で最大 1.56 m）。軌道の線の表示に使う |
+| 地球固定系（ECEF） | `EarthFixed`（EOP を含む） | GMAT は `TDR` と書き出す | `FIXED` | astropy の ITRS と 1 cm 以内で一致。衛星の位置の表示に使う |
+
+詳しくは [coordinates-and-time.md](coordinates-and-time.md) と [ADR-0008](adr/0008-czml-reference-frames.md) を参照してください。
 
 | 時刻 | 内容 |
 |---|---|
@@ -119,12 +121,12 @@ XTCE のパラメータ定義でも、この区分を `LongDescription` やパ�
 │   ├── app/
 │   │   ├── astro/      理論値計算 (二体問題・J2 永年項)。軌道伝播は GMAT が担う
 │   │   ├── gmat/       GMAT 出力の読込 (Phase 3 でスクリプト生成・実行管理)
-│   │   ├── ephemeris/  OEM 読込 (Phase 2 で CZML 変換)
+│   │   ├── ephemeris/  OEM 読込、OEM → CZML 変換 (czml3)
 │   │   ├── api/        FastAPI (Phase 3)
 │   │   ├── simulator/  仮想衛星 (Phase 5)
 │   │   └── yamcs/      Yamcs アダプター (Phase 5)
 │   └── tests/
-├── frontend/        React + TypeScript + Vite + CesiumJS (Phase 2)
+├── frontend/        React + TypeScript + Vite + CesiumJS (静的 Web 版。CZML は public/data/ に生成)
 ├── yamcs/           Yamcs 構成と MDB (Phase 5)
 └── tools/           実行ラッパー (gmat-run.sh, fetch-gmat.sh, doctor.sh, gmat-gui.sh)
 ```
@@ -150,3 +152,4 @@ XTCE のパラメータ定義でも、この区分を `LongDescription` やパ�
 - [ADR-0005 Yamcs を改変しない外部サービスとして扱う](adr/0005-yamcs-as-external-service.md)
 - [ADR-0006 CesiumJS を Cesium ion なしで使う](adr/0006-cesium-without-ion.md)
 - [ADR-0007 GMAT の参照出力をコミットし、GMAT なしでもテストできるようにする](adr/0007-commit-reference-outputs.md)
+- [ADR-0008 CZML の座標系には GMAT が出力した ICRF と EarthFixed を使う](adr/0008-czml-reference-frames.md)

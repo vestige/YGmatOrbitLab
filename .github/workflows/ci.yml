@@ -10,15 +10,29 @@ permissions:
   contents: read
 
 jobs:
-  backend:
-    name: Backend tests (reference outputs)
+  test:
+    name: Tests (reference outputs, backend + frontend)
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.12.23"
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "26.3.0"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: uv --directory backend sync
+      - run: npm --prefix frontend ci
       - run: make test
+      - run: make test-ui
+      - name: Upload UI screenshots
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: ui-screens
+          path: frontend/test-results
 
   gmat:
     name: GMAT Console run + tests

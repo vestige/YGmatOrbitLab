@@ -24,3 +24,8 @@ frontend/dist/
 # Local env
 .env
 .env.*
+
+# Generated CZML (make czml)
+frontend/public/data/
+frontend/test-results/
+frontend/playwright-report/

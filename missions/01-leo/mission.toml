@@ -26,5 +26,24 @@ duration_s = 86400.0
 ephemeris_step_s = 60.0
 
 [outputs]
-oem = ["01-leo_LeoSat.oem", "01-leo_LeoSatTwoBody.oem"]
+oem = [
+    "01-leo_LeoSat.oem", "01-leo_LeoSatTwoBody.oem",
+    "01-leo_LeoSat_ICRF.oem", "01-leo_LeoSat_Fixed.oem",
+    "01-leo_LeoSatTwoBody_ICRF.oem", "01-leo_LeoSatTwoBody_Fixed.oem",
+]
 reports = ["01-leo_LeoSat_report.txt", "01-leo_LeoSatTwoBody_report.txt"]
+
+# Phase 2: CesiumJS 可視化（make czml MISSION=01-leo）
+[[visualization.satellites]]
+key = "LeoSat"
+label = "LeoSat"
+color_rgba = [255, 80, 80, 255]
+inertial_oem = "01-leo_LeoSat_ICRF.oem"
+fixed_oem = "01-leo_LeoSat_Fixed.oem"
+
+[[visualization.satellites]]
+key = "LeoSatTwoBody"
+label = "LeoSatTwoBody"
+color_rgba = [80, 220, 120, 255]
+inertial_oem = "01-leo_LeoSatTwoBody_ICRF.oem"
+fixed_oem = "01-leo_LeoSatTwoBody_Fixed.oem"

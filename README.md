@@ -5,7 +5,9 @@ NASA **GMAT**、**CesiumJS**、**Yamcs** を使って、衛星の **ミッショ
 - **Mode A：GMAT 単独**：ミッション設計と軌道解析を行います。
 - **Mode B：GMAT + CesiumJS + Yamcs**：連携した衛星運用シミュレーションを行います（Phase 2 以降）。
 
-> 現在の状態：**Phase 1（GMAT 単独での軌道解析）まで完了しています。** 進め方は [docs/learning-guide.md](docs/learning-guide.md) を参照してください。
+> 現在の状態：**Phase 2（CesiumJS による可視化）まで完了しています。** 進め方は [docs/learning-guide.md](docs/learning-guide.md) を参照してください。
+>
+> 静的 Web 版（GMAT の参照出力を CesiumJS で表示）：https://vestige.github.io/YGmatOrbitLab/
 
 ## クイックスタート
 
@@ -16,9 +18,13 @@ make doctor                   # 環境診断
 make setup                    # Python 環境作成 + GMAT R2026a 取得 + GMAT Console コンテナビルド
 make simulate MISSION=01-leo  # GMAT Console で 24 時間の LEO 軌道伝播 → gmat/output/01-leo/
 make test                     # テスト（GMAT 不要）
+make test-ui                  # 画面ルールの e2e テスト（Google Chrome が必要）
 make test-gmat                # GMAT を実行し、結果を理論値と比較
 make gmat                     # (macOS) GMAT GUI を起動（GMAT R2026a の別途インストールが必要）
+make frontend                 # GMAT の軌道を CesiumJS で 3D 表示 → http://localhost:5173
 ```
+
+Node.js（npm）も必要です。CesiumJS の画面は Cesium ion を使わないので、アカウントやトークンなしで動きます。
 
 詳しい手順は [docs/setup.md](docs/setup.md) を参照してください。
 
@@ -26,7 +32,7 @@ make gmat                     # (macOS) GMAT GUI を起動（GMAT R2026a の別�
 
 | ID | 内容 | フェーズ | 状態 |
 |---|---|---|---|
-| [01-leo](missions/01-leo/README.md) | 高度 500 km・傾斜角 51.6° の仮想 LEO 衛星。二体問題と JGM-2 モデルを比較 | 1 | ✅ |
+| [01-leo](missions/01-leo/README.md) | 高度 500 km・傾斜角 51.6° の仮想 LEO 衛星。二体問題と JGM-2 モデルを比較し、CesiumJS で表示 | 1 / 2 | ✅ |
 | 02-ground-contact | 宇都宮の仮想地上局との可視時間（AOS / LOS） | 4 | 予定 |
 | 03-maneuver | ΔV マヌーバと軌道の再計算 | 3 / 6 | 予定 |
 | 04-qzss-like | 準天頂軌道に似た軌道と静止軌道の比較 | 7 | 予定 |
@@ -37,11 +43,11 @@ make gmat                     # (macOS) GMAT GUI を起動（GMAT R2026a の別�
 | コンポーネント | 役割 | バージョン |
 |---|---|---|
 | GMAT | 軌道計算エンジン（Console は Linux コンテナ、GUI は macOS のネイティブ版） | R2026a |
-| Python / uv | GMAT の出力の読み込みと検証（今後、FastAPI、CZML 変換、仮想衛星を追加） | Python 3.13 |
-| CesiumJS | 3D 可視化（Phase 2） | 1.148.x（予定） |
+| Python / uv | GMAT の出力の読み込みと検証、OEM から CZML への変換（今後、FastAPI と仮想衛星を追加） | Python 3.13 |
+| CesiumJS / React / Vite | 3D 可視化（静的 Web 版） | 1.148.1 / 19.3.1 / 8.4.3 |
 | Yamcs | テレメトリ、コマンド、アラーム（Phase 5） | 5.14.x（予定） |
 
-設計の詳細は [docs/architecture.md](docs/architecture.md)、判断の記録は [docs/adr/](docs/adr/)、用語は [docs/glossary.md](docs/glossary.md) にあります。
+設計の詳細は [docs/architecture.md](docs/architecture.md)、座標系と時刻系は [docs/coordinates-and-time.md](docs/coordinates-and-time.md)、判断の記録は [docs/adr/](docs/adr/)、用語は [docs/glossary.md](docs/glossary.md) にあります。
 
 ## ライセンス
 

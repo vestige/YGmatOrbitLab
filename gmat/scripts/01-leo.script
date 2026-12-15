@@ -116,6 +116,64 @@ GMAT TwoBodyOEM.CoordinateSystem = EarthMJ2000Eq;
 GMAT TwoBodyOEM.WriteEphemeris = true;
 
 %----------------------------------------
+%---------- Output: OEMs for visualization (Phase 2)
+%   GMAT performs the frame transformations; Python/Cesium only change units.
+%   EarthICRF  -> CZML INERTIAL (Cesium's inertial frame is ICRF)
+%   EarthFixed -> CZML FIXED    (Earth-fixed, used for the satellite marker)
+%----------------------------------------
+Create EphemerisFile LeoSatICRF;
+GMAT LeoSatICRF.Spacecraft = LeoSat;
+GMAT LeoSatICRF.Filename = '01-leo_LeoSat_ICRF.oem';
+GMAT LeoSatICRF.FileFormat = CCSDS-OEM;
+GMAT LeoSatICRF.EpochFormat = UTCGregorian;
+GMAT LeoSatICRF.InitialEpoch = InitialSpacecraftEpoch;
+GMAT LeoSatICRF.FinalEpoch = FinalSpacecraftEpoch;
+GMAT LeoSatICRF.StepSize = 60;
+GMAT LeoSatICRF.Interpolator = Lagrange;
+GMAT LeoSatICRF.InterpolationOrder = 7;
+GMAT LeoSatICRF.CoordinateSystem = EarthICRF;
+GMAT LeoSatICRF.WriteEphemeris = true;
+
+Create EphemerisFile LeoSatFixed;
+GMAT LeoSatFixed.Spacecraft = LeoSat;
+GMAT LeoSatFixed.Filename = '01-leo_LeoSat_Fixed.oem';
+GMAT LeoSatFixed.FileFormat = CCSDS-OEM;
+GMAT LeoSatFixed.EpochFormat = UTCGregorian;
+GMAT LeoSatFixed.InitialEpoch = InitialSpacecraftEpoch;
+GMAT LeoSatFixed.FinalEpoch = FinalSpacecraftEpoch;
+GMAT LeoSatFixed.StepSize = 60;
+GMAT LeoSatFixed.Interpolator = Lagrange;
+GMAT LeoSatFixed.InterpolationOrder = 7;
+GMAT LeoSatFixed.CoordinateSystem = EarthFixed;
+GMAT LeoSatFixed.WriteEphemeris = true;
+
+Create EphemerisFile TwoBodyICRF;
+GMAT TwoBodyICRF.Spacecraft = LeoSatTwoBody;
+GMAT TwoBodyICRF.Filename = '01-leo_LeoSatTwoBody_ICRF.oem';
+GMAT TwoBodyICRF.FileFormat = CCSDS-OEM;
+GMAT TwoBodyICRF.EpochFormat = UTCGregorian;
+GMAT TwoBodyICRF.InitialEpoch = InitialSpacecraftEpoch;
+GMAT TwoBodyICRF.FinalEpoch = FinalSpacecraftEpoch;
+GMAT TwoBodyICRF.StepSize = 60;
+GMAT TwoBodyICRF.Interpolator = Lagrange;
+GMAT TwoBodyICRF.InterpolationOrder = 7;
+GMAT TwoBodyICRF.CoordinateSystem = EarthICRF;
+GMAT TwoBodyICRF.WriteEphemeris = true;
+
+Create EphemerisFile TwoBodyFixed;
+GMAT TwoBodyFixed.Spacecraft = LeoSatTwoBody;
+GMAT TwoBodyFixed.Filename = '01-leo_LeoSatTwoBody_Fixed.oem';
+GMAT TwoBodyFixed.FileFormat = CCSDS-OEM;
+GMAT TwoBodyFixed.EpochFormat = UTCGregorian;
+GMAT TwoBodyFixed.InitialEpoch = InitialSpacecraftEpoch;
+GMAT TwoBodyFixed.FinalEpoch = FinalSpacecraftEpoch;
+GMAT TwoBodyFixed.StepSize = 60;
+GMAT TwoBodyFixed.Interpolator = Lagrange;
+GMAT TwoBodyFixed.InterpolationOrder = 7;
+GMAT TwoBodyFixed.CoordinateSystem = EarthFixed;
+GMAT TwoBodyFixed.WriteEphemeris = true;
+
+%----------------------------------------
 %---------- Output: report files (position, velocity, altitude, orbital elements)
 %----------------------------------------
 Create ReportFile LeoSatReport;
