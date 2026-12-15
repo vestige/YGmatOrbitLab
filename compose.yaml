@@ -1,0 +1,17 @@
+# YGmatOrbitLab - Docker Compose
+# Phase 1: GMAT Console コンテナのみ。Yamcs / backend / frontend は対応フェーズで追加する。
+name: ygmatorbitlab
+
+services:
+  gmat:
+    image: ygmatorbitlab/gmat-console:R2026a
+    platform: linux/amd64
+    build:
+      context: docker/gmat
+      platforms: ["linux/amd64"]
+      additional_contexts:
+        gmatdist: .cache/gmat
+    profiles: ["tools"]
+    volumes:
+      - ./gmat/scripts:/work/scripts:ro
+      - ./gmat/output:/work/output

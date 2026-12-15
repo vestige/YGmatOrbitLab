@@ -1,0 +1,167 @@
+%==========================================================================
+% YGmatOrbitLab Mission 01-leo : 24-hour propagation of a virtual LEO satellite
+%
+%   GMAT version : R2026a
+%   Usage (GUI)  : File > Open this file, then Run (F5)
+%   Usage (CLI)  : make simulate MISSION=01-leo
+%
+% Initial conditions (keep in sync with missions/01-leo/mission.yaml)
+%   altitude 500 km above the equatorial radius 6378.1363 km, inclination 51.6 deg,
+%   eccentricity 0, spacecraft mass 100 kg, duration 24 h, epoch 2026-01-01T00:00:00 UTC
+%
+% Two spacecraft share the same initial state; only the force model differs.
+%   LeoSat        : Earth gravity JGM-2 (4x4) + Sun/Moon point masses (realistic)
+%   LeoSatTwoBody : Earth point mass only (two-body problem, for theory checks)
+% Atmospheric drag and solar radiation pressure are disabled in Phase 1.
+% NOTE: GMAT scripts must contain ASCII characters only.
+%==========================================================================
+
+%----------------------------------------
+%---------- Spacecraft
+%----------------------------------------
+Create Spacecraft LeoSat;
+GMAT LeoSat.Id = 'YGOL-LEO-01';
+GMAT LeoSat.DateFormat = UTCGregorian;
+GMAT LeoSat.Epoch = '01 Jan 2026 00:00:00.000';
+GMAT LeoSat.CoordinateSystem = EarthMJ2000Eq;
+GMAT LeoSat.DisplayStateType = Keplerian;
+GMAT LeoSat.SMA = 6878.1363;
+GMAT LeoSat.ECC = 0;
+GMAT LeoSat.INC = 51.6;
+GMAT LeoSat.RAAN = 0;
+GMAT LeoSat.AOP = 0;
+GMAT LeoSat.TA = 0;
+GMAT LeoSat.DryMass = 100;
+GMAT LeoSat.OrbitColor = Red;
+
+Create Spacecraft LeoSatTwoBody;
+GMAT LeoSatTwoBody.Id = 'YGOL-LEO-01-2B';
+GMAT LeoSatTwoBody.DateFormat = UTCGregorian;
+GMAT LeoSatTwoBody.Epoch = '01 Jan 2026 00:00:00.000';
+GMAT LeoSatTwoBody.CoordinateSystem = EarthMJ2000Eq;
+GMAT LeoSatTwoBody.DisplayStateType = Keplerian;
+GMAT LeoSatTwoBody.SMA = 6878.1363;
+GMAT LeoSatTwoBody.ECC = 0;
+GMAT LeoSatTwoBody.INC = 51.6;
+GMAT LeoSatTwoBody.RAAN = 0;
+GMAT LeoSatTwoBody.AOP = 0;
+GMAT LeoSatTwoBody.TA = 0;
+GMAT LeoSatTwoBody.DryMass = 100;
+GMAT LeoSatTwoBody.OrbitColor = Green;
+
+%----------------------------------------
+%---------- Force models & propagators
+%----------------------------------------
+Create ForceModel FullFM;
+GMAT FullFM.CentralBody = Earth;
+GMAT FullFM.PrimaryBodies = {Earth};
+GMAT FullFM.PointMasses = {Luna, Sun};
+GMAT FullFM.GravityField.Earth.Degree = 4;
+GMAT FullFM.GravityField.Earth.Order = 4;
+GMAT FullFM.GravityField.Earth.PotentialFile = 'JGM2.cof';
+
+Create ForceModel TwoBodyFM;
+GMAT TwoBodyFM.CentralBody = Earth;
+GMAT TwoBodyFM.PointMasses = {Earth};
+
+Create Propagator FullProp;
+GMAT FullProp.FM = FullFM;
+GMAT FullProp.Type = RungeKutta89;
+GMAT FullProp.InitialStepSize = 60;
+GMAT FullProp.Accuracy = 1e-12;
+GMAT FullProp.MinStep = 0.001;
+GMAT FullProp.MaxStep = 60;
+
+Create Propagator TwoBodyProp;
+GMAT TwoBodyProp.FM = TwoBodyFM;
+GMAT TwoBodyProp.Type = RungeKutta89;
+GMAT TwoBodyProp.InitialStepSize = 60;
+GMAT TwoBodyProp.Accuracy = 1e-12;
+GMAT TwoBodyProp.MinStep = 0.001;
+GMAT TwoBodyProp.MaxStep = 60;
+
+%----------------------------------------
+%---------- Variables
+%----------------------------------------
+Create Variable DurationSecs;
+GMAT DurationSecs = 86400;
+
+%----------------------------------------
+%---------- Output: CCSDS OEM ephemerides
+%----------------------------------------
+Create EphemerisFile LeoSatOEM;
+GMAT LeoSatOEM.Spacecraft = LeoSat;
+GMAT LeoSatOEM.Filename = '01-leo_LeoSat.oem';
+GMAT LeoSatOEM.FileFormat = CCSDS-OEM;
+GMAT LeoSatOEM.EpochFormat = UTCGregorian;
+GMAT LeoSatOEM.InitialEpoch = InitialSpacecraftEpoch;
+GMAT LeoSatOEM.FinalEpoch = FinalSpacecraftEpoch;
+GMAT LeoSatOEM.StepSize = 60;
+GMAT LeoSatOEM.Interpolator = Lagrange;
+GMAT LeoSatOEM.InterpolationOrder = 7;
+GMAT LeoSatOEM.CoordinateSystem = EarthMJ2000Eq;
+GMAT LeoSatOEM.WriteEphemeris = true;
+
+Create EphemerisFile TwoBodyOEM;
+GMAT TwoBodyOEM.Spacecraft = LeoSatTwoBody;
+GMAT TwoBodyOEM.Filename = '01-leo_LeoSatTwoBody.oem';
+GMAT TwoBodyOEM.FileFormat = CCSDS-OEM;
+GMAT TwoBodyOEM.EpochFormat = UTCGregorian;
+GMAT TwoBodyOEM.InitialEpoch = InitialSpacecraftEpoch;
+GMAT TwoBodyOEM.FinalEpoch = FinalSpacecraftEpoch;
+GMAT TwoBodyOEM.StepSize = 60;
+GMAT TwoBodyOEM.Interpolator = Lagrange;
+GMAT TwoBodyOEM.InterpolationOrder = 7;
+GMAT TwoBodyOEM.CoordinateSystem = EarthMJ2000Eq;
+GMAT TwoBodyOEM.WriteEphemeris = true;
+
+%----------------------------------------
+%---------- Output: report files (position, velocity, altitude, orbital elements)
+%----------------------------------------
+Create ReportFile LeoSatReport;
+GMAT LeoSatReport.Filename = '01-leo_LeoSat_report.txt';
+GMAT LeoSatReport.Precision = 16;
+GMAT LeoSatReport.WriteHeaders = true;
+GMAT LeoSatReport.FixedWidth = false;
+GMAT LeoSatReport.Delimiter = ',';
+GMAT LeoSatReport.Add = {LeoSat.UTCModJulian, LeoSat.ElapsedSecs, LeoSat.EarthMJ2000Eq.X, LeoSat.EarthMJ2000Eq.Y, LeoSat.EarthMJ2000Eq.Z, LeoSat.EarthMJ2000Eq.VX, LeoSat.EarthMJ2000Eq.VY, LeoSat.EarthMJ2000Eq.VZ, LeoSat.Earth.RMAG, LeoSat.EarthMJ2000Eq.VMAG, LeoSat.Earth.Altitude, LeoSat.Earth.Latitude, LeoSat.Earth.Longitude, LeoSat.Earth.SMA, LeoSat.Earth.ECC, LeoSat.EarthMJ2000Eq.INC, LeoSat.EarthMJ2000Eq.RAAN, LeoSat.Earth.OrbitPeriod, LeoSat.TotalMass};
+
+Create ReportFile TwoBodyReport;
+GMAT TwoBodyReport.Filename = '01-leo_LeoSatTwoBody_report.txt';
+GMAT TwoBodyReport.Precision = 16;
+GMAT TwoBodyReport.WriteHeaders = true;
+GMAT TwoBodyReport.FixedWidth = false;
+GMAT TwoBodyReport.Delimiter = ',';
+GMAT TwoBodyReport.Add = {LeoSatTwoBody.UTCModJulian, LeoSatTwoBody.ElapsedSecs, LeoSatTwoBody.EarthMJ2000Eq.X, LeoSatTwoBody.EarthMJ2000Eq.Y, LeoSatTwoBody.EarthMJ2000Eq.Z, LeoSatTwoBody.EarthMJ2000Eq.VX, LeoSatTwoBody.EarthMJ2000Eq.VY, LeoSatTwoBody.EarthMJ2000Eq.VZ, LeoSatTwoBody.Earth.RMAG, LeoSatTwoBody.EarthMJ2000Eq.VMAG, LeoSatTwoBody.Earth.Altitude, LeoSatTwoBody.Earth.Latitude, LeoSatTwoBody.Earth.Longitude, LeoSatTwoBody.Earth.SMA, LeoSatTwoBody.Earth.ECC, LeoSatTwoBody.EarthMJ2000Eq.INC, LeoSatTwoBody.EarthMJ2000Eq.RAAN, LeoSatTwoBody.Earth.OrbitPeriod, LeoSatTwoBody.TotalMass};
+
+%----------------------------------------
+%---------- Output: GUI plots (ignored by GmatConsole)
+%----------------------------------------
+Create OrbitView EarthView;
+GMAT EarthView.Add = {LeoSat, LeoSatTwoBody, Earth};
+GMAT EarthView.CoordinateSystem = EarthMJ2000Eq;
+GMAT EarthView.ViewPointReference = Earth;
+GMAT EarthView.ViewPointVector = [ 20000 20000 10000 ];
+GMAT EarthView.ViewDirection = Earth;
+
+Create GroundTrackPlot GroundTrack;
+GMAT GroundTrack.Add = {LeoSat};
+GMAT GroundTrack.CentralBody = Earth;
+
+Create XYPlot AltitudePlot;
+GMAT AltitudePlot.XVariable = LeoSat.ElapsedDays;
+GMAT AltitudePlot.YVariables = {LeoSat.Earth.Altitude};
+
+%----------------------------------------
+%---------- Mission Sequence
+%----------------------------------------
+BeginMissionSequence;
+
+% 1) Propagate 24 h with the realistic force model
+Toggle TwoBodyReport Off;
+Propagate 'Propagate LeoSat (JGM-2 4x4 + Sun/Moon)' FullProp(LeoSat) {LeoSat.ElapsedSecs = DurationSecs};
+
+% 2) Propagate 24 h with the two-body model (for comparison with theory)
+Toggle LeoSatReport Off;
+Toggle TwoBodyReport On;
+Propagate 'Propagate LeoSatTwoBody (point mass)' TwoBodyProp(LeoSatTwoBody) {LeoSatTwoBody.ElapsedSecs = DurationSecs};

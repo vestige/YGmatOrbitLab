@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend tests (reference outputs)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.12.23"
+      - run: make test
+
+  gmat:
+    name: GMAT Console run + tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.12.23"
+      - name: Cache GMAT distribution
+        uses: actions/cache@v6.1.0
+        with:
+          path: .cache/gmat
+          key: gmat-ubuntu-x64-R2026a-fe124b4a
+      - run: make gmat-build
+      - run: make test-gmat MISSION=01-leo
+      - name: Upload GMAT outputs
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: gmat-output-01-leo
+          path: gmat/output/01-leo
