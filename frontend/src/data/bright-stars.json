@@ -1,0 +1,1224 @@
+{
+ "source": "Yale Bright Star Catalogue, 5th Revised Ed. (Hoffleit & Warren 1991), CDS/ADC V/50",
+ "frame": "ICRF (catalog: FK5 J2000, epoch 2000.0)",
+ "maxVmag": 3.0,
+ "excluded": [
+  {
+   "hr": 5958,
+   "reason": "T CrB: recurrent nova; catalog V = 2.0 is the outburst maximum (quiescent V ~ 10)"
+  }
+ ],
+ "stars": [
+  {
+   "hr": 2491,
+   "name": "9Alp CMa",
+   "raDeg": 101.28708,
+   "decDeg": -16.71611,
+   "vmag": -1.46
+  },
+  {
+   "hr": 2326,
+   "name": "Alp Car",
+   "raDeg": 95.98792,
+   "decDeg": -52.69583,
+   "vmag": -0.72
+  },
+  {
+   "hr": 5340,
+   "name": "16Alp Boo",
+   "raDeg": 213.91542,
+   "decDeg": 19.1825,
+   "vmag": -0.04
+  },
+  {
+   "hr": 5459,
+   "name": "Alp1Cen",
+   "raDeg": 219.89958,
+   "decDeg": -60.83528,
+   "vmag": -0.01
+  },
+  {
+   "hr": 7001,
+   "name": "3Alp Lyr",
+   "raDeg": 279.23458,
+   "decDeg": 38.78361,
+   "vmag": 0.03
+  },
+  {
+   "hr": 1708,
+   "name": "13Alp Aur",
+   "raDeg": 79.1725,
+   "decDeg": 45.99806,
+   "vmag": 0.08
+  },
+  {
+   "hr": 1713,
+   "name": "19Bet Ori",
+   "raDeg": 78.63458,
+   "decDeg": -8.20167,
+   "vmag": 0.12
+  },
+  {
+   "hr": 2943,
+   "name": "10Alp CMi",
+   "raDeg": 114.82542,
+   "decDeg": 5.225,
+   "vmag": 0.38
+  },
+  {
+   "hr": 472,
+   "name": "Alp Eri",
+   "raDeg": 24.42875,
+   "decDeg": -57.23667,
+   "vmag": 0.46
+  },
+  {
+   "hr": 2061,
+   "name": "58Alp Ori",
+   "raDeg": 88.79292,
+   "decDeg": 7.40694,
+   "vmag": 0.5
+  },
+  {
+   "hr": 5267,
+   "name": "Bet Cen",
+   "raDeg": 210.95583,
+   "decDeg": -60.37306,
+   "vmag": 0.61
+  },
+  {
+   "hr": 7557,
+   "name": "53Alp Aql",
+   "raDeg": 297.69583,
+   "decDeg": 8.86833,
+   "vmag": 0.77
+  },
+  {
+   "hr": 1457,
+   "name": "87Alp Tau",
+   "raDeg": 68.98,
+   "decDeg": 16.50917,
+   "vmag": 0.85
+  },
+  {
+   "hr": 6134,
+   "name": "21Alp Sco",
+   "raDeg": 247.35167,
+   "decDeg": -26.43194,
+   "vmag": 0.96
+  },
+  {
+   "hr": 5056,
+   "name": "67Alp Vir",
+   "raDeg": 201.29833,
+   "decDeg": -11.16139,
+   "vmag": 0.98
+  },
+  {
+   "hr": 2990,
+   "name": "78Bet Gem",
+   "raDeg": 116.32875,
+   "decDeg": 28.02611,
+   "vmag": 1.14
+  },
+  {
+   "hr": 8728,
+   "name": "24Alp PsA",
+   "raDeg": 344.41292,
+   "decDeg": -29.62222,
+   "vmag": 1.16
+  },
+  {
+   "hr": 4853,
+   "name": "Bet Cru",
+   "raDeg": 191.93,
+   "decDeg": -59.68861,
+   "vmag": 1.25
+  },
+  {
+   "hr": 7924,
+   "name": "50Alp Cyg",
+   "raDeg": 310.35792,
+   "decDeg": 45.28028,
+   "vmag": 1.25
+  },
+  {
+   "hr": 4730,
+   "name": "Alp1Cru",
+   "raDeg": 186.64958,
+   "decDeg": -63.09917,
+   "vmag": 1.33
+  },
+  {
+   "hr": 5460,
+   "name": "Alp2Cen",
+   "raDeg": 219.90042,
+   "decDeg": -60.83556,
+   "vmag": 1.33
+  },
+  {
+   "hr": 3982,
+   "name": "32Alp Leo",
+   "raDeg": 152.09292,
+   "decDeg": 11.96722,
+   "vmag": 1.35
+  },
+  {
+   "hr": 2618,
+   "name": "21Eps CMa",
+   "raDeg": 104.65625,
+   "decDeg": -28.97222,
+   "vmag": 1.5
+  },
+  {
+   "hr": 4763,
+   "name": "Gam Cru",
+   "raDeg": 187.79125,
+   "decDeg": -57.11333,
+   "vmag": 1.63
+  },
+  {
+   "hr": 6527,
+   "name": "35Lam Sco",
+   "raDeg": 263.40208,
+   "decDeg": -37.10389,
+   "vmag": 1.63
+  },
+  {
+   "hr": 1790,
+   "name": "24Gam Ori",
+   "raDeg": 81.28292,
+   "decDeg": 6.34972,
+   "vmag": 1.64
+  },
+  {
+   "hr": 1791,
+   "name": "112Bet Tau",
+   "raDeg": 81.57292,
+   "decDeg": 28.6075,
+   "vmag": 1.65
+  },
+  {
+   "hr": 3685,
+   "name": "Bet Car",
+   "raDeg": 138.3,
+   "decDeg": -69.71722,
+   "vmag": 1.68
+  },
+  {
+   "hr": 1903,
+   "name": "46Eps Ori",
+   "raDeg": 84.05333,
+   "decDeg": -1.20194,
+   "vmag": 1.7
+  },
+  {
+   "hr": 4731,
+   "name": "Alp2Cru",
+   "raDeg": 186.65208,
+   "decDeg": -63.09944,
+   "vmag": 1.73
+  },
+  {
+   "hr": 8425,
+   "name": "Alp Gru",
+   "raDeg": 332.05833,
+   "decDeg": -46.96111,
+   "vmag": 1.74
+  },
+  {
+   "hr": 4905,
+   "name": "77Eps UMa",
+   "raDeg": 193.50708,
+   "decDeg": 55.95972,
+   "vmag": 1.77
+  },
+  {
+   "hr": 3207,
+   "name": "Gam2Vel",
+   "raDeg": 122.38333,
+   "decDeg": -47.33667,
+   "vmag": 1.78
+  },
+  {
+   "hr": 1017,
+   "name": "33Alp Per",
+   "raDeg": 51.08083,
+   "decDeg": 49.86111,
+   "vmag": 1.79
+  },
+  {
+   "hr": 4301,
+   "name": "50Alp UMa",
+   "raDeg": 165.93208,
+   "decDeg": 61.75083,
+   "vmag": 1.79
+  },
+  {
+   "hr": 2693,
+   "name": "25Del CMa",
+   "raDeg": 107.09792,
+   "decDeg": -26.39333,
+   "vmag": 1.84
+  },
+  {
+   "hr": 6879,
+   "name": "20Eps Sgr",
+   "raDeg": 276.04292,
+   "decDeg": -34.38472,
+   "vmag": 1.85
+  },
+  {
+   "hr": 3307,
+   "name": "Eps Car",
+   "raDeg": 125.62833,
+   "decDeg": -59.50972,
+   "vmag": 1.86
+  },
+  {
+   "hr": 5191,
+   "name": "85Eta UMa",
+   "raDeg": 206.885,
+   "decDeg": 49.31333,
+   "vmag": 1.86
+  },
+  {
+   "hr": 6553,
+   "name": "The Sco",
+   "raDeg": 264.33,
+   "decDeg": -42.99778,
+   "vmag": 1.87
+  },
+  {
+   "hr": 2088,
+   "name": "34Bet Aur",
+   "raDeg": 89.88208,
+   "decDeg": 44.9475,
+   "vmag": 1.9
+  },
+  {
+   "hr": 6217,
+   "name": "Alp TrA",
+   "raDeg": 252.16625,
+   "decDeg": -69.02778,
+   "vmag": 1.92
+  },
+  {
+   "hr": 2421,
+   "name": "24Gam Gem",
+   "raDeg": 99.42792,
+   "decDeg": 16.39917,
+   "vmag": 1.93
+  },
+  {
+   "hr": 7790,
+   "name": "Alp Pav",
+   "raDeg": 306.41208,
+   "decDeg": -56.735,
+   "vmag": 1.94
+  },
+  {
+   "hr": 3485,
+   "name": "Del Vel",
+   "raDeg": 131.17583,
+   "decDeg": -54.70833,
+   "vmag": 1.96
+  },
+  {
+   "hr": 2294,
+   "name": "2Bet CMa",
+   "raDeg": 95.675,
+   "decDeg": -17.95583,
+   "vmag": 1.98
+  },
+  {
+   "hr": 2891,
+   "name": "66Alp Gem",
+   "raDeg": 113.65,
+   "decDeg": 31.88833,
+   "vmag": 1.98
+  },
+  {
+   "hr": 3748,
+   "name": "30Alp Hya",
+   "raDeg": 141.89667,
+   "decDeg": -8.65861,
+   "vmag": 1.98
+  },
+  {
+   "hr": 617,
+   "name": "13Alp Ari",
+   "raDeg": 31.79333,
+   "decDeg": 23.4625,
+   "vmag": 2.0
+  },
+  {
+   "hr": 424,
+   "name": "1Alp UMi",
+   "raDeg": 37.95292,
+   "decDeg": 89.26417,
+   "vmag": 2.02
+  },
+  {
+   "hr": 7121,
+   "name": "34Sig Sgr",
+   "raDeg": 283.81625,
+   "decDeg": -26.29667,
+   "vmag": 2.02
+  },
+  {
+   "hr": 188,
+   "name": "16Bet Cet",
+   "raDeg": 10.8975,
+   "decDeg": -17.98667,
+   "vmag": 2.04
+  },
+  {
+   "hr": 1948,
+   "name": "50Zet Ori",
+   "raDeg": 85.18958,
+   "decDeg": -1.94278,
+   "vmag": 2.05
+  },
+  {
+   "hr": 15,
+   "name": "21Alp And",
+   "raDeg": 2.09708,
+   "decDeg": 29.09056,
+   "vmag": 2.06
+  },
+  {
+   "hr": 337,
+   "name": "43Bet And",
+   "raDeg": 17.43292,
+   "decDeg": 35.62056,
+   "vmag": 2.06
+  },
+  {
+   "hr": 2004,
+   "name": "53Kap Ori",
+   "raDeg": 86.93917,
+   "decDeg": -9.66972,
+   "vmag": 2.06
+  },
+  {
+   "hr": 5288,
+   "name": "5The Cen",
+   "raDeg": 211.67083,
+   "decDeg": -36.37,
+   "vmag": 2.06
+  },
+  {
+   "hr": 5563,
+   "name": "7Bet UMi",
+   "raDeg": 222.67625,
+   "decDeg": 74.15556,
+   "vmag": 2.08
+  },
+  {
+   "hr": 6556,
+   "name": "55Alp Oph",
+   "raDeg": 263.73375,
+   "decDeg": 12.56,
+   "vmag": 2.08
+  },
+  {
+   "hr": 8636,
+   "name": "Bet Gru",
+   "raDeg": 340.66708,
+   "decDeg": -46.88472,
+   "vmag": 2.1
+  },
+  {
+   "hr": 936,
+   "name": "26Bet Per",
+   "raDeg": 47.04208,
+   "decDeg": 40.95556,
+   "vmag": 2.12
+  },
+  {
+   "hr": 4534,
+   "name": "94Bet Leo",
+   "raDeg": 177.265,
+   "decDeg": 14.57194,
+   "vmag": 2.14
+  },
+  {
+   "hr": 4819,
+   "name": "Gam Cen",
+   "raDeg": 190.37917,
+   "decDeg": -48.95972,
+   "vmag": 2.17
+  },
+  {
+   "hr": 7796,
+   "name": "37Gam Cyg",
+   "raDeg": 305.55708,
+   "decDeg": 40.25667,
+   "vmag": 2.2
+  },
+  {
+   "hr": 3634,
+   "name": "Lam Vel",
+   "raDeg": 136.99917,
+   "decDeg": -43.4325,
+   "vmag": 2.21
+  },
+  {
+   "hr": 168,
+   "name": "18Alp Cas",
+   "raDeg": 10.12708,
+   "decDeg": 56.53722,
+   "vmag": 2.23
+  },
+  {
+   "hr": 1852,
+   "name": "34Del Ori",
+   "raDeg": 83.00167,
+   "decDeg": -0.29917,
+   "vmag": 2.23
+  },
+  {
+   "hr": 5793,
+   "name": "5Alp CrB",
+   "raDeg": 233.67208,
+   "decDeg": 26.71472,
+   "vmag": 2.23
+  },
+  {
+   "hr": 6705,
+   "name": "33Gam Dra",
+   "raDeg": 269.15167,
+   "decDeg": 51.48889,
+   "vmag": 2.23
+  },
+  {
+   "hr": 3165,
+   "name": "Zet Pup",
+   "raDeg": 120.89625,
+   "decDeg": -40.00333,
+   "vmag": 2.25
+  },
+  {
+   "hr": 3699,
+   "name": "Iot Car",
+   "raDeg": 139.2725,
+   "decDeg": -59.27528,
+   "vmag": 2.25
+  },
+  {
+   "hr": 603,
+   "name": "57Gam1And",
+   "raDeg": 30.975,
+   "decDeg": 42.32972,
+   "vmag": 2.26
+  },
+  {
+   "hr": 21,
+   "name": "11Bet Cas",
+   "raDeg": 2.29458,
+   "decDeg": 59.14972,
+   "vmag": 2.27
+  },
+  {
+   "hr": 5054,
+   "name": "79Zet UMa",
+   "raDeg": 200.98125,
+   "decDeg": 54.92528,
+   "vmag": 2.27
+  },
+  {
+   "hr": 6241,
+   "name": "26Eps Sco",
+   "raDeg": 252.54083,
+   "decDeg": -34.29333,
+   "vmag": 2.29
+  },
+  {
+   "hr": 5132,
+   "name": "Eps Cen",
+   "raDeg": 204.97167,
+   "decDeg": -53.46639,
+   "vmag": 2.3
+  },
+  {
+   "hr": 5469,
+   "name": "Alp Lup",
+   "raDeg": 220.4825,
+   "decDeg": -47.38833,
+   "vmag": 2.3
+  },
+  {
+   "hr": 5440,
+   "name": "Eta Cen",
+   "raDeg": 218.87667,
+   "decDeg": -42.15778,
+   "vmag": 2.31
+  },
+  {
+   "hr": 5953,
+   "name": "7Del Sco",
+   "raDeg": 240.08333,
+   "decDeg": -22.62167,
+   "vmag": 2.32
+  },
+  {
+   "hr": 4295,
+   "name": "48Bet UMa",
+   "raDeg": 165.46042,
+   "decDeg": 56.3825,
+   "vmag": 2.37
+  },
+  {
+   "hr": 99,
+   "name": "Alp Phe",
+   "raDeg": 6.57083,
+   "decDeg": -42.30611,
+   "vmag": 2.39
+  },
+  {
+   "hr": 8308,
+   "name": "8Eps Peg",
+   "raDeg": 326.04667,
+   "decDeg": 9.875,
+   "vmag": 2.39
+  },
+  {
+   "hr": 6580,
+   "name": "Kap Sco",
+   "raDeg": 265.62208,
+   "decDeg": -39.03,
+   "vmag": 2.41
+  },
+  {
+   "hr": 8775,
+   "name": "53Bet Peg",
+   "raDeg": 345.94375,
+   "decDeg": 28.08278,
+   "vmag": 2.42
+  },
+  {
+   "hr": 6378,
+   "name": "35Eta Oph",
+   "raDeg": 257.59458,
+   "decDeg": -15.72472,
+   "vmag": 2.43
+  },
+  {
+   "hr": 4554,
+   "name": "64Gam UMa",
+   "raDeg": 178.4575,
+   "decDeg": 53.69472,
+   "vmag": 2.44
+  },
+  {
+   "hr": 8162,
+   "name": "5Alp Cep",
+   "raDeg": 319.645,
+   "decDeg": 62.58556,
+   "vmag": 2.44
+  },
+  {
+   "hr": 2827,
+   "name": "31Eta CMa",
+   "raDeg": 111.02375,
+   "decDeg": -29.30306,
+   "vmag": 2.45
+  },
+  {
+   "hr": 7949,
+   "name": "53Eps Cyg",
+   "raDeg": 311.55292,
+   "decDeg": 33.97028,
+   "vmag": 2.46
+  },
+  {
+   "hr": 264,
+   "name": "27Gam Cas",
+   "raDeg": 14.17708,
+   "decDeg": 60.71667,
+   "vmag": 2.47
+  },
+  {
+   "hr": 8781,
+   "name": "54Alp Peg",
+   "raDeg": 346.19042,
+   "decDeg": 15.20528,
+   "vmag": 2.49
+  },
+  {
+   "hr": 3734,
+   "name": "Kap Vel",
+   "raDeg": 140.52833,
+   "decDeg": -55.01083,
+   "vmag": 2.5
+  },
+  {
+   "hr": 911,
+   "name": "92Alp Cet",
+   "raDeg": 45.57,
+   "decDeg": 4.08972,
+   "vmag": 2.53
+  },
+  {
+   "hr": 5231,
+   "name": "Zet Cen",
+   "raDeg": 208.885,
+   "decDeg": -47.28833,
+   "vmag": 2.55
+  },
+  {
+   "hr": 4357,
+   "name": "68Del Leo",
+   "raDeg": 168.52708,
+   "decDeg": 20.52361,
+   "vmag": 2.56
+  },
+  {
+   "hr": 6175,
+   "name": "13Zet Oph",
+   "raDeg": 249.28958,
+   "decDeg": -10.56722,
+   "vmag": 2.56
+  },
+  {
+   "hr": 1865,
+   "name": "11Alp Lep",
+   "raDeg": 83.1825,
+   "decDeg": -17.82222,
+   "vmag": 2.58
+  },
+  {
+   "hr": 4662,
+   "name": "4Gam Crv",
+   "raDeg": 183.95167,
+   "decDeg": -17.54194,
+   "vmag": 2.59
+  },
+  {
+   "hr": 4621,
+   "name": "Del Cen",
+   "raDeg": 182.08958,
+   "decDeg": -50.7225,
+   "vmag": 2.6
+  },
+  {
+   "hr": 7194,
+   "name": "38Zet Sgr",
+   "raDeg": 285.65292,
+   "decDeg": -29.88028,
+   "vmag": 2.6
+  },
+  {
+   "hr": 4057,
+   "name": "41Gam1Leo",
+   "raDeg": 154.99292,
+   "decDeg": 19.84167,
+   "vmag": 2.61
+  },
+  {
+   "hr": 5685,
+   "name": "27Bet Lib",
+   "raDeg": 229.25167,
+   "decDeg": -9.38306,
+   "vmag": 2.61
+  },
+  {
+   "hr": 2095,
+   "name": "37The Aur",
+   "raDeg": 89.93042,
+   "decDeg": 37.2125,
+   "vmag": 2.62
+  },
+  {
+   "hr": 5984,
+   "name": "8Bet1Sco",
+   "raDeg": 241.35917,
+   "decDeg": -19.80556,
+   "vmag": 2.62
+  },
+  {
+   "hr": 553,
+   "name": "6Bet Ari",
+   "raDeg": 28.66,
+   "decDeg": 20.80806,
+   "vmag": 2.64
+  },
+  {
+   "hr": 1956,
+   "name": "Alp Col",
+   "raDeg": 84.91208,
+   "decDeg": -34.07417,
+   "vmag": 2.64
+  },
+  {
+   "hr": 4786,
+   "name": "9Bet Crv",
+   "raDeg": 188.59667,
+   "decDeg": -23.39667,
+   "vmag": 2.65
+  },
+  {
+   "hr": 5854,
+   "name": "24Alp Ser",
+   "raDeg": 236.06708,
+   "decDeg": 6.42556,
+   "vmag": 2.65
+  },
+  {
+   "hr": 403,
+   "name": "37Del Cas",
+   "raDeg": 21.45417,
+   "decDeg": 60.23528,
+   "vmag": 2.68
+  },
+  {
+   "hr": 5235,
+   "name": "8Eta Boo",
+   "raDeg": 208.67125,
+   "decDeg": 18.39778,
+   "vmag": 2.68
+  },
+  {
+   "hr": 5571,
+   "name": "Bet Lup",
+   "raDeg": 224.63292,
+   "decDeg": -43.13389,
+   "vmag": 2.68
+  },
+  {
+   "hr": 1577,
+   "name": "3Iot Aur",
+   "raDeg": 74.24833,
+   "decDeg": 33.16611,
+   "vmag": 2.69
+  },
+  {
+   "hr": 4216,
+   "name": "Mu  Vel",
+   "raDeg": 161.6925,
+   "decDeg": -49.42,
+   "vmag": 2.69
+  },
+  {
+   "hr": 4798,
+   "name": "Alp Mus",
+   "raDeg": 189.29583,
+   "decDeg": -69.13556,
+   "vmag": 2.69
+  },
+  {
+   "hr": 6508,
+   "name": "34Ups Sco",
+   "raDeg": 262.69083,
+   "decDeg": -37.29583,
+   "vmag": 2.69
+  },
+  {
+   "hr": 2773,
+   "name": "Pi  Pup",
+   "raDeg": 109.28583,
+   "decDeg": -37.0975,
+   "vmag": 2.7
+  },
+  {
+   "hr": 5506,
+   "name": "36Eps Boo",
+   "raDeg": 221.24667,
+   "decDeg": 27.07417,
+   "vmag": 2.7
+  },
+  {
+   "hr": 6859,
+   "name": "19Del Sgr",
+   "raDeg": 275.24875,
+   "decDeg": -29.82806,
+   "vmag": 2.7
+  },
+  {
+   "hr": 7525,
+   "name": "50Gam Aql",
+   "raDeg": 296.565,
+   "decDeg": 10.61333,
+   "vmag": 2.72
+  },
+  {
+   "hr": 6056,
+   "name": "1Del Oph",
+   "raDeg": 243.58625,
+   "decDeg": -3.69444,
+   "vmag": 2.74
+  },
+  {
+   "hr": 6132,
+   "name": "14Eta Dra",
+   "raDeg": 245.99792,
+   "decDeg": 61.51417,
+   "vmag": 2.74
+  },
+  {
+   "hr": 5028,
+   "name": "Iot Cen",
+   "raDeg": 200.14917,
+   "decDeg": -36.71222,
+   "vmag": 2.75
+  },
+  {
+   "hr": 5531,
+   "name": "9Alp2Lib",
+   "raDeg": 222.71958,
+   "decDeg": -16.04167,
+   "vmag": 2.75
+  },
+  {
+   "hr": 4199,
+   "name": "The Car",
+   "raDeg": 160.73917,
+   "decDeg": -64.39444,
+   "vmag": 2.76
+  },
+  {
+   "hr": 1899,
+   "name": "44Iot Ori",
+   "raDeg": 83.85833,
+   "decDeg": -5.91,
+   "vmag": 2.77
+  },
+  {
+   "hr": 6148,
+   "name": "27Bet Her",
+   "raDeg": 247.555,
+   "decDeg": 21.48972,
+   "vmag": 2.77
+  },
+  {
+   "hr": 6603,
+   "name": "60Bet Oph",
+   "raDeg": 265.86833,
+   "decDeg": 4.56722,
+   "vmag": 2.77
+  },
+  {
+   "hr": 5776,
+   "name": "Gam Lup",
+   "raDeg": 233.78542,
+   "decDeg": -41.16694,
+   "vmag": 2.78
+  },
+  {
+   "hr": 1666,
+   "name": "67Bet Eri",
+   "raDeg": 76.9625,
+   "decDeg": -5.08639,
+   "vmag": 2.79
+  },
+  {
+   "hr": 6536,
+   "name": "23Bet Dra",
+   "raDeg": 262.60833,
+   "decDeg": 52.30139,
+   "vmag": 2.79
+  },
+  {
+   "hr": 98,
+   "name": "Bet Hyi",
+   "raDeg": 6.43792,
+   "decDeg": -77.25417,
+   "vmag": 2.8
+  },
+  {
+   "hr": 4656,
+   "name": "Del Cru",
+   "raDeg": 183.78625,
+   "decDeg": -58.74889,
+   "vmag": 2.8
+  },
+  {
+   "hr": 3185,
+   "name": "15Rho Pup",
+   "raDeg": 121.88583,
+   "decDeg": -24.30417,
+   "vmag": 2.81
+  },
+  {
+   "hr": 6212,
+   "name": "40Zet Her",
+   "raDeg": 250.32167,
+   "decDeg": 31.60306,
+   "vmag": 2.81
+  },
+  {
+   "hr": 6913,
+   "name": "22Lam Sgr",
+   "raDeg": 276.9925,
+   "decDeg": -25.42167,
+   "vmag": 2.81
+  },
+  {
+   "hr": 6165,
+   "name": "23Tau Sco",
+   "raDeg": 248.97083,
+   "decDeg": -28.21611,
+   "vmag": 2.82
+  },
+  {
+   "hr": 39,
+   "name": "88Gam Peg",
+   "raDeg": 3.30917,
+   "decDeg": 15.18361,
+   "vmag": 2.83
+  },
+  {
+   "hr": 4932,
+   "name": "47Eps Vir",
+   "raDeg": 195.54417,
+   "decDeg": 10.95917,
+   "vmag": 2.83
+  },
+  {
+   "hr": 1829,
+   "name": "9Bet Lep",
+   "raDeg": 82.06125,
+   "decDeg": -20.75944,
+   "vmag": 2.84
+  },
+  {
+   "hr": 1203,
+   "name": "44Zet Per",
+   "raDeg": 58.53292,
+   "decDeg": 31.88361,
+   "vmag": 2.85
+  },
+  {
+   "hr": 5897,
+   "name": "Bet TrA",
+   "raDeg": 238.78542,
+   "decDeg": -63.43056,
+   "vmag": 2.85
+  },
+  {
+   "hr": 6461,
+   "name": "Bet Ara",
+   "raDeg": 261.325,
+   "decDeg": -55.53,
+   "vmag": 2.85
+  },
+  {
+   "hr": 591,
+   "name": "Alp Hyi",
+   "raDeg": 29.6925,
+   "decDeg": -61.56972,
+   "vmag": 2.86
+  },
+  {
+   "hr": 8502,
+   "name": "Alp Tuc",
+   "raDeg": 334.62542,
+   "decDeg": -60.25972,
+   "vmag": 2.86
+  },
+  {
+   "hr": 1165,
+   "name": "25Eta Tau",
+   "raDeg": 56.87125,
+   "decDeg": 24.105,
+   "vmag": 2.87
+  },
+  {
+   "hr": 7528,
+   "name": "18Del Cyg",
+   "raDeg": 296.24375,
+   "decDeg": 45.13083,
+   "vmag": 2.87
+  },
+  {
+   "hr": 8322,
+   "name": "49Del Cap",
+   "raDeg": 326.76,
+   "decDeg": -16.12722,
+   "vmag": 2.87
+  },
+  {
+   "hr": 2286,
+   "name": "13Mu  Gem",
+   "raDeg": 95.74,
+   "decDeg": 22.51361,
+   "vmag": 2.88
+  },
+  {
+   "hr": 2890,
+   "name": "66Alp Gem",
+   "raDeg": 113.65,
+   "decDeg": 31.88861,
+   "vmag": 2.88
+  },
+  {
+   "hr": 1220,
+   "name": "45Eps Per",
+   "raDeg": 59.46333,
+   "decDeg": 40.01028,
+   "vmag": 2.89
+  },
+  {
+   "hr": 5671,
+   "name": "Gam TrA",
+   "raDeg": 229.7275,
+   "decDeg": -68.67944,
+   "vmag": 2.89
+  },
+  {
+   "hr": 5944,
+   "name": "6Pi  Sco",
+   "raDeg": 239.71292,
+   "decDeg": -26.11417,
+   "vmag": 2.89
+  },
+  {
+   "hr": 6084,
+   "name": "20Sig Sco",
+   "raDeg": 245.29708,
+   "decDeg": -25.59278,
+   "vmag": 2.89
+  },
+  {
+   "hr": 7264,
+   "name": "41Pi  Sgr",
+   "raDeg": 287.44083,
+   "decDeg": -21.02361,
+   "vmag": 2.89
+  },
+  {
+   "hr": 2845,
+   "name": "3Bet CMi",
+   "raDeg": 111.7875,
+   "decDeg": 8.28944,
+   "vmag": 2.9
+  },
+  {
+   "hr": 4915,
+   "name": "12Alp2CVn",
+   "raDeg": 194.00708,
+   "decDeg": 38.31833,
+   "vmag": 2.9
+  },
+  {
+   "hr": 8232,
+   "name": "22Bet Aqr",
+   "raDeg": 322.88958,
+   "decDeg": -5.57111,
+   "vmag": 2.91
+  },
+  {
+   "hr": 915,
+   "name": "23Gam Per",
+   "raDeg": 46.19917,
+   "decDeg": 53.50639,
+   "vmag": 2.93
+  },
+  {
+   "hr": 2553,
+   "name": "Tau Pup",
+   "raDeg": 102.48417,
+   "decDeg": -50.61472,
+   "vmag": 2.93
+  },
+  {
+   "hr": 8650,
+   "name": "44Eta Peg",
+   "raDeg": 340.75042,
+   "decDeg": 30.22139,
+   "vmag": 2.94
+  },
+  {
+   "hr": 1231,
+   "name": "34Gam Eri",
+   "raDeg": 59.5075,
+   "decDeg": -13.50861,
+   "vmag": 2.95
+  },
+  {
+   "hr": 4757,
+   "name": "7Del Crv",
+   "raDeg": 187.46625,
+   "decDeg": -16.51556,
+   "vmag": 2.95
+  },
+  {
+   "hr": 6510,
+   "name": "Alp Ara",
+   "raDeg": 262.96042,
+   "decDeg": -49.87611,
+   "vmag": 2.95
+  },
+  {
+   "hr": 8414,
+   "name": "34Alp Aqr",
+   "raDeg": 331.44583,
+   "decDeg": -0.31972,
+   "vmag": 2.96
+  },
+  {
+   "hr": 2473,
+   "name": "27Eps Gem",
+   "raDeg": 100.98292,
+   "decDeg": 25.13111,
+   "vmag": 2.98
+  },
+  {
+   "hr": 3873,
+   "name": "17Eps Leo",
+   "raDeg": 146.46292,
+   "decDeg": 23.77417,
+   "vmag": 2.98
+  },
+  {
+   "hr": 1605,
+   "name": "7Eps Aur",
+   "raDeg": 75.49208,
+   "decDeg": 43.82333,
+   "vmag": 2.99
+  },
+  {
+   "hr": 6746,
+   "name": "10Gam2Sgr",
+   "raDeg": 271.45208,
+   "decDeg": -30.42417,
+   "vmag": 2.99
+  },
+  {
+   "hr": 7235,
+   "name": "17Zet Aql",
+   "raDeg": 286.3525,
+   "decDeg": 13.86333,
+   "vmag": 2.99
+  },
+  {
+   "hr": 622,
+   "name": "4Bet Tri",
+   "raDeg": 32.38583,
+   "decDeg": 34.98722,
+   "vmag": 3.0
+  },
+  {
+   "hr": 1910,
+   "name": "123Zet Tau",
+   "raDeg": 84.41125,
+   "decDeg": 21.1425,
+   "vmag": 3.0
+  },
+  {
+   "hr": 4630,
+   "name": "2Eps Crv",
+   "raDeg": 182.53125,
+   "decDeg": -22.61972,
+   "vmag": 3.0
+  },
+  {
+   "hr": 5020,
+   "name": "46Gam Hya",
+   "raDeg": 199.73042,
+   "decDeg": -23.17167,
+   "vmag": 3.0
+  }
+ ]
+}

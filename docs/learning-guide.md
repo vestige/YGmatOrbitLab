@@ -9,7 +9,7 @@ YGmatOrbitLab は、次の 3 つのツールを順に組み合わせながら、
 | フェーズ | 状態 | 学べること | GMAT | CesiumJS | Yamcs |
 |---|---|---|---|---|---|
 | **Phase 1** 01-leo | ✅ 実装済み | 軌道要素、軌道伝播、力学モデルの違い（二体問題と J2）、CCSDS OEM | Spacecraft、ForceModel、Propagator、EphemerisFile、ReportFile、OrbitView、GroundTrackPlot | — | — |
-| Phase 2 | 予定 | 座標系（ECI / ECEF / ICRF）、時刻系、単位の変換、CZML | （Phase 1 の出力を使う） | Viewer、CZML、Clock と Timeline | — |
+| **Phase 2** 01-leo の可視化 | ✅ 実装済み | 座標系（EME2000 / ICRF / ECEF）、時刻系、単位の変換、CZML、補間 | EphemerisFile（EarthICRF / EarthFixed） | Viewer、CzmlDataSource、Clock と Timeline、ICRF の座標変換 | — |
 | Phase 3 | 予定 | パラメータの検証とスクリプト生成、バッチ実行の管理 | GmatConsole | パラメータ入力 UI | — |
 | Phase 4 02-ground-contact | 予定 | 地上局、方位角と仰角、AOS / LOS、可視判定の限界 | GroundStation、ContactLocator | 地上局と可視区間の表示 | — |
 | Phase 5 | 予定 | テレメトリ、MDB（XTCE）、アーカイブ、アラーム、物理値と模擬値の区別 | （エフェメリスを使う） | — | UdpTmDataLink、XTCE、Web UI |
@@ -37,5 +37,13 @@ YGmatOrbitLab は、次の 3 つのツールを順に組み合わせながら、
 4. GMAT GUI で同じスクリプトを開き、3D 表示と地上軌跡を見ます。
 5. `make test` を実行し、テスト（`backend/tests/test_01_leo_gmat_results.py`）を読んで、何を理論値と比べているかを理解します。
 6. 「試してみよう」の課題に取り組みます。
+
+## Phase 2 の進め方
+
+1. `make frontend` を実行し、http://localhost:5173 を開きます。
+2. 再生ボタンと倍速ボタンで 24 時間を再生します。2 機（赤：JGM-2 モデル、緑：二体問題）の距離が広がっていく様子を見ます。
+3. 「慣性系から見る」をオンにします。軌道面が空間に固定され、その下で地球が自転する様子が見えます。オフにすると、地球と一緒に回転する視点に戻ります。
+4. 右側のパネルの「ICRF 変換差」が何を意味するのかを、[coordinates-and-time.md](coordinates-and-time.md) で確かめます。
+5. テスト（`backend/tests/test_frames.py`、`backend/tests/test_czml.py`、`frontend/src/lib/satelliteState.test.ts`）を読み、座標系の違いをどのように数値で確かめているかを理解します。
 
 用語は [glossary.md](glossary.md) を参照してください。

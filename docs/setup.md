@@ -13,12 +13,27 @@
 
 ```bash
 make doctor                  # 環境診断
-make setup                   # uv で Python 環境作成 + GMAT 取得(約400MB) + GMAT コンテナビルド
+make setup                   # Python (uv) と Node (npm) の依存 + GMAT 取得(約400MB) + GMAT コンテナビルド
 make simulate MISSION=01-leo # GMAT Console でミッション 01-leo を実行 → gmat/output/01-leo/
-make test                    # テスト（GMAT 不要。コミット済みの参照出力を検証）
+make test                    # テスト（GMAT 不要。コミット済みの参照出力を検証。Python + TypeScript）
 make test-gmat               # GMAT を実行してから、その出力を検証
+make test-ui                 # 画面ルールの e2e テスト（Playwright。インストール済みの Google Chrome を使う）
 make gmat                    # (macOS) GMAT GUI を起動
+make frontend                # CZML を生成して CesiumJS の画面を起動 → http://localhost:5173
 ```
+
+### 可視化（Phase 2）
+
+| コマンド | 内容 |
+|---|---|
+| `make czml` | GMAT の OEM から `frontend/public/data/<mission>.czml` を生成する。既定では参照出力を使い、`GMAT_SOURCE=output` を付けると `make simulate` の出力を使う |
+| `make frontend` | 開発サーバー（http://localhost:5173） |
+| `make frontend-build` | 静的 Web 版を `frontend/dist/` にビルドする。GitHub Pages 用には `BASE_PATH=/YGmatOrbitLab/` を付ける |
+| `make frontend-preview` | ビルドした静的 Web 版を確認する（http://localhost:4173） |
+
+URL パラメータで、開いたときの状態を指定できます：`?t=<開始からの経過秒>`、`view=inertial`（慣性系から見る）、`play=1`（自動で再生する）。
+
+main にマージすると、`.github/workflows/pages.yml` が静的 Web 版を GitHub Pages（https://vestige.github.io/YGmatOrbitLab/ ）に公開します。手動でも実行できます。リポジトリの Settings > Pages で、Source を「GitHub Actions」にしてあります。公開物の `licenses/` には、本プロジェクトの LICENSE、THIRD_PARTY_NOTICES.md、CesiumJS・React・Noto Sans JP のライセンス文が含まれます。
 
 ### 必要なソフトウェア
 
@@ -27,8 +42,8 @@ make gmat                    # (macOS) GMAT GUI を起動
 | Docker Desktop（Docker Compose v2 を含む） | GMAT Console の実行、将来は Yamcs など | Docker 29.5.2 / Compose v5.1.4 |
 | uv | Python 3.13 の取得と依存関係の固定 | 0.12.23 |
 | GNU Make | 操作コマンドの入口 | 3.81（macOS 標準） |
-| GMAT R2026a（macOS 版、任意） | GMAT GUI | 未インストール（手順は §3） |
-| Node.js | Phase 2 以降のフロントエンド | 26.3.0 |
+| GMAT R2026a（macOS 版、任意） | GMAT GUI | R2026a（手順は §3） |
+| Node.js / npm | フロントエンド（Phase 2 以降） | 26.3.0 / 11.16.0 |
 
 Java のインストールは不要です。Yamcs はコンテナで動かす予定です（§6）。
 
@@ -163,8 +178,8 @@ GMAT の `EphemerisFile` リソースで確認した内容です（GitHub `doc/h
 | パッケージ | 版 | ライセンス | 内容 | 判断 |
 |---|---|---|---|---|
 | [`oem`](https://github.com/bradsease/oem) | 1.0.1 | MIT | CCSDS OEM（KVN と XML）の読み書き・補間・リサンプル | **Phase 1 で採用**（OEM の読み込み） ✅ |
-| [`czml3`](https://github.com/poliastro/czml3) | 4.0.0 | GitHub 上は MIT、PyPI のメタデータは BSD-3-Clause（不一致のため要確認） | CZML を書き出すライブラリ | Phase 2 で第一候補 |
-| [`gmat-czml`](https://pypi.org/project/gmat-czml/) | 0.3.0 | MIT | GMAT の軌道を CZML に変換する | Phase 2 で中身を評価する |
+| [`czml3`](https://github.com/poliastro/czml3) | 4.0.0 | BSD-3-Clause（配布物に含まれる LICENSE で確認。GitHub 上の表記は MIT） | CZML を書き出すライブラリ | **Phase 2 で採用**（CZML の生成） ✅ |
+| [`gmat-czml`](https://pypi.org/project/gmat-czml/) | 0.3.0 | MIT | GMAT の軌道を CZML に変換する | 詳しい評価はしていない。座標系の扱いを自分で明示したかったため、汎用の czml3 を選んだ |
 | `oacmpy` | 0.0.3 | MIT | OEM / AEM / CDM を CZML に変換する | 開発が停滞しているため採用しない予定 |
 | `ccsds-ndm` | — | — | NDM の XML 版を扱う | 今回は KVN 形式を使うので不要 |
 
@@ -174,15 +189,17 @@ GMAT の `EphemerisFile` リソースで確認した内容です（GitHub `doc/h
 
 - 最新版は `cesium` 1.148.1（npm、2026-12-02）で、ライセンスは Apache-2.0 です ✅。
 - **外部サービスへの依存：** `Viewer` の既定設定は Cesium ion（Bing Maps の画像、Cesium World Terrain、ジオコーダ）を使います。ion を使うにはアクセストークンが必要で、Cesium のガイドでは「既定のトークンはローカル開発用であり、本番では自分のトークンに置き換える」とされています 📄。
-- **本プロジェクトの方針（Phase 2）：** Cesium ion は使いません。
+- **本プロジェクトの方針：** Cesium ion は使いません（[ADR-0006](adr/0006-cesium-without-ion.md)、実装済み ✅）。
   - `baseLayerPicker: false`、`geocoder: false` に設定する。
-  - 背景画像には、CesiumJS に同梱されている Natural Earth II のタイルをローカルで配信して使う。
+  - 背景画像には、CesiumJS に同梱されている Natural Earth II のタイル（パブリックドメイン）をローカルで配信して使う。
   - 地形は楕円体（`EllipsoidTerrainProvider`）を使う。
 
-  こうすることで、トークンなしでも、GitHub Pages のような静的サイトでも動きます。地図データの利用条件はソフトウェアのライセンスとは別に Phase 2 で確認します。
+  こうすることで、トークンなしでも、GitHub Pages のような静的サイトでも動きます。外部の名前解決をすべて失敗させたブラウザでも描画できることを確認しました ✅。
 - **CZML の座標系：** `position.referenceFrame` には `FIXED`（地球固定、既定）か `INERTIAL` を指定でき、cartesian の単位は **m** です 📄。
   - Cesium の慣性系は ICRF（GCRF）です。ICRF と地球固定系の間を変換するには `Transforms.preloadIcrfFixed` で事前にデータを読み込む必要があります 📄。
-  - GMAT の EME2000 と ICRF は別の座標系です（両者の差であるフレームバイアスは数十ミリ秒角で、LEO では 1 m 弱の位置差になる）。Phase 2 では両者を同一視せず、どちらで渡すかを ADR で決めます（[ADR-0004](adr/0004-ephemeris-exchange-format.md)）。
+  - Cesium の既定の変換は EOP を使わないため、GMAT の EarthFixed と比べて LEO で約 30〜40 m ずれます ✅。
+  - GMAT の EME2000 と ICRF の差は、01-leo で最大 1.56 m でした ✅。
+  - 以上を踏まえ、GMAT に EarthICRF と EarthFixed の OEM を出力させる方式にしました（[ADR-0008](adr/0008-czml-reference-frames.md)、[coordinates-and-time.md](coordinates-and-time.md)）。
 
 ---
 

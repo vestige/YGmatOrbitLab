@@ -86,8 +86,30 @@ make test-gmat                # 実行結果を理論値と比較
 | ファイル | 内容 |
 |---|---|
 | `01-leo_LeoSat.oem`, `01-leo_LeoSatTwoBody.oem` | CCSDS OEM v1.0（EME2000、UTC、60 秒間隔、1441 点） |
+| `01-leo_*_ICRF.oem`, `01-leo_*_Fixed.oem` | 同じ伝播結果を ICRF と地球固定系（`REF_FRAME = TDR`）で出力したもの。CesiumJS の表示に使う（Phase 2） |
 | `01-leo_LeoSat_report.txt`, `01-leo_LeoSatTwoBody_report.txt` | 位置・速度・高度・緯度経度・軌道要素・周期・質量（CSV） |
 | `console.log`, `GmatLog.txt` | 実行ログ |
+
+## CesiumJS で見る（Phase 2）
+
+```bash
+make frontend   # GMAT の OEM から CZML を生成し、http://localhost:5173 で開く
+```
+
+| 画面での表示 | もとになる GMAT の出力 | CZML の座標系 |
+|---|---|---|
+| 衛星の点、緯度・経度・高度 | `01-leo_*_Fixed.oem`（EarthFixed） | `FIXED` |
+| 1 周分の軌道の線 | `01-leo_*_ICRF.oem`（EarthICRF） | `INERTIAL` |
+| 地上軌跡（24 時間） | `01-leo_*_Fixed.oem` を WGS84 の緯度経度に変換したもの | — |
+| 慣性系での速さ | ICRF の速度ベクトルの大きさ | CZML の独自プロパティ |
+| 3 等星までの星（173 個）と、2 等星までの星の名前 | GMAT ではなく Yale 輝星星表（BSC5）の J2000 位置 | ICRF の方向として描く |
+
+観察してほしい点です。
+
+- 2 機は同じ初期軌道から出発し、力学モデルだけが違います。再生すると、水色の LeoSat（JGM-2 4x4 と太陽・月）と紫の LeoSatTwoBody（二体問題）の距離が少しずつ広がり、24 時間後には約 1,000 km になります。おもな原因は地球の扁平（J2）による軌道面の回転（約 −4.8°/日）です。
+- 「カメラを慣性系に固定する」をオンにすると、軌道面と星がほぼ止まって見え、地球がその下で自転する様子が見えます。オフ（地球固定）では、星が 1 日に 1 回転します。
+- 地上軌跡は、地球が自転するため 1 周ごとに西へ約 24° ずつずれます。
+- 「Cesium の ICRF 変換差」（約 30〜40 m）は、Cesium が EOP を使わずに慣性系から地球固定系へ変換したときの誤差です（[座標系・時刻系・単位](../../docs/coordinates-and-time.md)）。
 
 ## GMAT GUI での操作手順（macOS、初心者向け）
 
