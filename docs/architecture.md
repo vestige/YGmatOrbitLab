@@ -120,9 +120,9 @@ XTCE のパラメータ定義でも、この区分を `LongDescription` やパ�
 ├── backend/         Python 3.13 / uv
 │   ├── app/
 │   │   ├── astro/      理論値計算 (二体問題・J2 永年項)。軌道伝播は GMAT が担う
-│   │   ├── gmat/       GMAT 出力の読込 (Phase 3 でスクリプト生成・実行管理)
+│   │   ├── gmat/       GMAT 出力の読込、スクリプト生成、実行管理 (Phase 3)
 │   │   ├── ephemeris/  OEM 読込、OEM → CZML 変換 (czml3)
-│   │   ├── api/        FastAPI (Phase 3)
+│   │   ├── api/        FastAPI (Phase 3。ADR-0009)
 │   │   ├── simulator/  仮想衛星 (Phase 5)
 │   │   └── yamcs/      Yamcs アダプター (Phase 5)
 │   └── tests/

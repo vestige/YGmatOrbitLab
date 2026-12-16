@@ -433,3 +433,177 @@ input:focus-visible {
 .datetime[aria-invalid="true"] { border-color: var(--color-status-caution); }
 
 .form-error { font-size: var(--font-size-body); }
+
+/* ---------- 解析の実行 ---------- */
+
+.layout.layout-runs {
+  grid-template-columns: 480px minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas:
+    "top top"
+    "form list";
+}
+
+.runs-form {
+  grid-area: form;
+  border-right: var(--border-width) solid var(--color-border);
+}
+
+.runs-list {
+  grid-area: list;
+}
+
+.param-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+}
+
+.field label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.field-input {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.field-input input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: var(--space-1) var(--space-2);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-primary);
+  background: var(--color-background-base);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-base);
+}
+
+.field-input input[aria-invalid="true"] {
+  border-color: var(--color-status-caution);
+}
+
+.field-input .datetime {
+  width: auto;
+}
+
+.unit {
+  width: 2.5em;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
+}
+
+.field-error {
+  grid-column: 2;
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-compact);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+}
+
+.state-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.runs-table td {
+  vertical-align: middle;
+}
+
+.runs-table .nowrap {
+  white-space: nowrap;
+}
+
+.runs-table td.value {
+  font-size: var(--font-size-small);
+  text-align: left;
+}
+
+.run-error {
+  margin-top: var(--space-1);
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+a.button {
+  text-decoration: none;
+}
+
+.button.danger {
+  color: var(--color-danger-text-on);
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  font-weight: 700;
+}
+
+/* ---------- ダイアログ ---------- */
+
+.dialog {
+  width: min(560px, 90vw);
+  padding: var(--space-4);
+  color: var(--color-text-primary);
+  background: var(--color-background-surface);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-base);
+}
+
+.dialog.wide {
+  width: min(960px, 90vw);
+}
+
+.dialog::backdrop {
+  background: var(--color-background-overlay);
+}
+
+.dialog h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-heading);
+}
+
+.dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.code {
+  max-height: 60vh;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-compact);
+  background: var(--color-background-base);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-base);
+}

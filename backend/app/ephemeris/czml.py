@@ -10,6 +10,8 @@
 
 from __future__ import annotations
 
+import json
+import pathlib
 from dataclasses import dataclass
 from typing import Any
 
@@ -28,7 +30,7 @@ from czml3.types import (
 
 from app.astro.constants import EARTH_MU_KM3_S2
 from app.astro.twobody import orbital_period_s
-from app.ephemeris.oem import OemEphemeris
+from app.ephemeris.oem import OemEphemeris, load_oem
 
 KM_TO_M = 1000.0
 
@@ -233,3 +235,23 @@ def to_json_obj(document: Document) -> list[dict[str, Any]]:
     import json
 
     return json.loads(document.to_json(indent=None))
+
+
+def outputs_czml(name: str, satellites: list[dict], out_dir: pathlib.Path) -> list[dict]:
+    """CZML packets from a GMAT output directory.
+
+    ``satellites`` items have the keys of ``[[visualization.satellites]]`` in mission.toml:
+    key, label, color_rgba, inertial_oem, fixed_oem.
+    """
+    ephemerides = [
+        SatelliteEphemerides(
+            key=s["key"],
+            label=s["label"],
+            color_rgba=tuple(s["color_rgba"]),
+            inertial=load_oem(out_dir / s["inertial_oem"]),
+            fixed=load_oem(out_dir / s["fixed_oem"]),
+            description=f"GMAT output: {s['inertial_oem']}, {s['fixed_oem']}",
+        )
+        for s in satellites
+    ]
+    return json.loads(build_czml(name, ephemerides).to_json(indent=None))

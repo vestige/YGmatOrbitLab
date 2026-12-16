@@ -32,6 +32,12 @@ YGmatOrbitLab 独自のコードは MIT ライセンスです（[LICENSE](LICENS
 | defusedxml | 0.7.1 | PSF | 実行時（間接依存） |
 | PyYAML | 6.0.5 | MIT | 実行時（間接依存） |
 | packaging | 26.4 | Apache-2.0 OR BSD-2-Clause | 実行時（間接依存） |
+| fastapi | 0.168.1 | MIT | 実行時（Phase 3 のバックエンド） |
+| starlette | 1.10.0 | BSD-3-Clause | 実行時（間接依存） |
+| uvicorn / click / h11 | 0.57.0 / 8.5.1 / 0.16.0 | BSD-3-Clause / BSD-3-Clause / MIT | 実行時 |
+| anyio / idna / annotated-doc | 4.16.0 / 3.22 / 0.0.7 | MIT / BSD-3-Clause / MIT | 実行時（間接依存） |
+| opentelemetry-api | 1.46.1 | Apache-2.0 | 実行時（fastapi の間接依存） |
+| httpx2 / httpcore2 / truststore | 2.18.1 / 2.18.1 / 0.10.5 | BSD-3-Clause / BSD-3-Clause / MIT | 開発時のみ（API のテスト） |
 | pytest | 9.2.0 | MIT | 開発時のみ |
 | ruff | 0.17.7 | MIT | 開発時のみ |
 | pluggy, iniconfig, Pygments | — | MIT / MIT / BSD-2-Clause | 開発時のみ（間接依存） |

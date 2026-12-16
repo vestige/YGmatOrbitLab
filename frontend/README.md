@@ -21,7 +21,12 @@ npm test               # 単体テスト。Cesium で読んだ位置が GMAT の
 | `src/data/starNames.ts` | 名前を表示する星（2.0 等以上と北極星、48 個）と、その日本語の呼び名 |
 | `src/data/bright-stars.json` | `make stars` で生成した星の一覧（コミット済み） |
 | `src/lib/timeFormat.ts` | 時刻の表記（`2026-11-16 09:30:00 UTC`）と、日時の入力の読み取り |
-| `src/App.tsx` | 画面の構成。上：状態バーとナビゲーション、左：表示の設定、中央：3D 表示、右：衛星の状態、下：時刻の操作 |
+| `src/App.tsx` | 画面の外枠。状態バー、ナビゲーション、テーマ、バックエンドとの接続 |
+| `src/screens/OrbitScreen.tsx` | 軌道表示。左：表示の設定、中央：3D 表示、右：衛星の状態、下：時刻の操作 |
+| `src/screens/RunsScreen.tsx` | 解析の実行（Phase 3）。条件の入力、解析の一覧、スクリプトと実行ログ、削除の確認 |
+| `src/lib/api.ts` | バックエンドの API。開発時は Vite の `/api` プロキシ経由（`make backend`） |
+| `src/lib/route.ts` | 画面の切り替え（`#/` と `#/runs`）。静的配信でも再読み込みで 404 にならない |
+| `e2e/runs.spec.ts`, `e2e/mockApi.ts` | 解析の実行の e2e テスト。API をブラウザ内で差し替えるので、バックエンドも GMAT も不要 |
 | `e2e/ui-rules.spec.ts` | 画面ルールの e2e テスト。確認用の画像を `test-results/screens/` に保存する |
 | `public/data/*.czml` | `make czml` で生成する（Git 管理外） |
 

@@ -59,6 +59,8 @@
   --color-interactive: #4da6ff;
   --color-interactive-text-on: #0b1520;
   --color-focus: #9fd3ff;
+  --color-danger: #e5484d;
+  --color-danger-text-on: #ffffff;
 
   --color-status-critical: #ff4d4d;
   --color-status-serious: #ffa630;
@@ -83,6 +85,8 @@
   --color-interactive: #1667c4;
   --color-interactive-text-on: #ffffff;
   --color-focus: #0b5cad;
+  --color-danger: #c62a2f;
+  --color-danger-text-on: #ffffff;
 
   --color-status-critical: #d92626;
   --color-status-serious: #db7c00;

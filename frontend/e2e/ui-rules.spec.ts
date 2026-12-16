@@ -1,8 +1,10 @@
 import { expect, type Page, test } from "@playwright/test";
+import { mockApi } from "./mockApi";
 
 /**
  * 画面ルール（文字の大きさ、状態の表示、時刻の表記、ボタンなど）を実際の画面で確かめる。
- * 1920x1080 と 1440x900、ダークとライトの 4 通りで同じ検査を行い、確認用の画像を残す。
+ * 2 つの画面（軌道表示・解析の実行）を、1920x1080 と 1440x900、ダークとライトの 4 通りで
+ * 同じ検査にかけ、確認用の画像を残す。解析の実行の画面は API を差し替えて表示する（mockApi.ts）。
  */
 
 const UTC = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} UTC$/;
@@ -22,13 +24,25 @@ async function openReady(page: Page, theme: (typeof THEMES)[number]) {
   await expect(page.getByTestId("sim-time")).toHaveText(UTC);
 }
 
-for (const viewport of VIEWPORTS) {
+async function openRuns(page: Page, theme: (typeof THEMES)[number]) {
+  await mockApi(page);
+  await page.goto(`./?theme=${theme}#/runs`);
+  await expect(page.getByTestId("run-aaaaaaaaaaaa")).toBeVisible();
+  await expect(page.locator("#field-epoch_utc")).toHaveValue("2026-01-01 00:00:00");
+}
+
+const SCREENS = [
+  { name: "orbit", open: openReady },
+  { name: "runs", open: openRuns },
+] as const;
+
+for (const screen of SCREENS) for (const viewport of VIEWPORTS) {
   for (const theme of THEMES) {
-    test.describe(`${viewport.width}x${viewport.height} ${theme}`, () => {
+    test.describe(`${screen.name} ${viewport.width}x${viewport.height} ${theme}`, () => {
       test.use({ viewport });
 
       test("画面ルールを満たす", async ({ page }) => {
-        await openReady(page, theme);
+        await screen.open(page, theme);
         await expect(page.locator("html")).toHaveClass(new RegExp(`theme-${theme}`));
 
         // 状態バーが画面の最上部にあり、現在時刻を UTC と JST で表示する
@@ -135,7 +149,7 @@ for (const viewport of VIEWPORTS) {
 
         // 確認用の画像
         await page.screenshot({
-          path: `test-results/screens/${viewport.width}x${viewport.height}-${theme}.png`,
+          path: `test-results/screens/${screen.name}-${viewport.width}x${viewport.height}-${theme}.png`,
         });
       });
     });
