@@ -61,6 +61,14 @@ stars: ## Yale 輝星星表 (BSC5) から 3 等星までの星を抽出 (fronten
 	tools/fetch-bsc5.sh
 	$(UV) run python -m app.cli stars --catalog ../.cache/bsc5/catalog.gz --max-vmag 3.0 --out ../$(FRONTEND)/src/data/bright-stars.json
 
+.PHONY: script
+script: ## テンプレートからミッションの GMAT スクリプトを生成 (gmat/scripts/$(MISSION).script)
+	$(UV) run python -m app.cli script $(MISSION) --out ../gmat/scripts/$(MISSION).script
+
+.PHONY: backend
+backend: ## バックエンド (FastAPI) を起動 (http://127.0.0.1:8000。画面からは make frontend の /api 経由)
+	$(UV) run uvicorn app.api.main:app --host 127.0.0.1 --port 8000
+
 .PHONY: frontend
 frontend: czml ## CesiumJS フロントエンドの開発サーバを起動 (http://localhost:5173)
 	$(NPM) run dev
@@ -84,8 +92,8 @@ test-ui: frontend-build ## 画面ルールの e2e テスト (Playwright + イン
 	$(NPM) run test:e2e
 
 .PHONY: test-gmat
-test-gmat: simulate ## GMAT を実行し、その出力を検証
-	ORBITLAB_GMAT_OUTPUT_DIR=gmat/output $(UV) run pytest
+test-gmat: simulate ## GMAT を実行し、その出力を検証 (生成したスクリプトの実行も含む)
+	ORBITLAB_GMAT_OUTPUT_DIR=gmat/output ORBITLAB_RUN_GMAT=1 $(UV) run pytest
 
 .PHONY: lint
 lint: ## ruff による静的検査と TypeScript の型検査

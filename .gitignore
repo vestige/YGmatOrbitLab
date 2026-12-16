@@ -29,3 +29,6 @@ frontend/dist/
 frontend/public/data/
 frontend/test-results/
 frontend/playwright-report/
+
+# GMAT runs started from the backend (Phase 3)
+gmat/runs/

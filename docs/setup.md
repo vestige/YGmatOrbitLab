@@ -33,6 +33,15 @@ make frontend                # CZML を生成して CesiumJS の画面を起動 
 
 URL パラメータで、開いたときの状態を指定できます：`?t=<開始からの経過秒>`、`view=inertial`（慣性系から見る）、`play=1`（自動で再生する）。
 
+### 解析の実行（Phase 3）
+
+| コマンド | 内容 |
+|---|---|
+| `make backend` | バックエンド（FastAPI）を http://127.0.0.1:8000 で起動する。`make frontend` の画面から `/api` 経由で使う。GMAT は `GMAT_RUNNER`（既定は docker）で実行する |
+| `make script` | `gmat/templates/orbit-compare.script.tmpl` と `missions/<id>/mission.toml` から `gmat/scripts/<id>.script` を作り直す |
+
+画面の「解析の実行」で条件を入力すると、バックエンドがスクリプトを生成し、GMAT を 1 件ずつ実行します。結果は `gmat/runs/<id>/` に保存され（Git 管理外）、「軌道表示で開く」で表示できます。不要になった解析は画面から削除できます。静的 Web 版にはバックエンドがないため、この画面は使えません。
+
 main にマージすると、`.github/workflows/pages.yml` が静的 Web 版を GitHub Pages（https://vestige.github.io/YGmatOrbitLab/ ）に公開します。手動でも実行できます。リポジトリの Settings > Pages で、Source を「GitHub Actions」にしてあります。公開物の `licenses/` には、本プロジェクトの LICENSE、THIRD_PARTY_NOTICES.md、CesiumJS・React・Noto Sans JP のライセンス文が含まれます。
 
 ### 必要なソフトウェア

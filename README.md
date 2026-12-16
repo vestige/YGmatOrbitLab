@@ -5,7 +5,7 @@ NASA **GMAT**、**CesiumJS**、**Yamcs** を使って、衛星の **ミッショ
 - **Mode A：GMAT 単独**：ミッション設計と軌道解析を行います。
 - **Mode B：GMAT + CesiumJS + Yamcs**：連携した衛星運用シミュレーションを行います（Phase 2 以降）。
 
-> 現在の状態：**Phase 2（CesiumJS による可視化）まで完了しています。** 進め方は [docs/learning-guide.md](docs/learning-guide.md) を参照してください。
+> 現在の状態：**Phase 3（画面からの解析の実行）まで完了しています。** 進め方は [docs/learning-guide.md](docs/learning-guide.md) を参照してください。
 >
 > 静的 Web 版（GMAT の参照出力を CesiumJS で表示）：https://vestige.github.io/YGmatOrbitLab/
 
@@ -22,6 +22,7 @@ make test-ui                  # 画面ルールの e2e テスト（Google Chrome
 make test-gmat                # GMAT を実行し、結果を理論値と比較
 make gmat                     # (macOS) GMAT GUI を起動（GMAT R2026a の別途インストールが必要）
 make frontend                 # GMAT の軌道を CesiumJS で 3D 表示 → http://localhost:5173
+make backend                  # (別のターミナルで) 画面から GMAT を実行するバックエンド → 「解析の実行」
 ```
 
 Node.js（npm）も必要です。CesiumJS の画面は Cesium ion を使わないので、アカウントやトークンなしで動きます。

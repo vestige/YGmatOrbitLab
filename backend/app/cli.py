@@ -2,6 +2,7 @@
 
     uv run python -m app.cli czml 01-leo --source reference \
         --out ../frontend/public/data/01-leo.czml
+    uv run python -m app.cli script 01-leo --out ../gmat/scripts/01-leo.script
     uv run python -m app.cli stars --catalog ../.cache/bsc5/catalog.gz --max-vmag 3.0 \
         --out ../frontend/src/data/bright-stars.json
 """
@@ -12,8 +13,8 @@ import argparse
 import json
 from pathlib import Path
 
-from app.ephemeris.czml import SatelliteEphemerides, build_czml
-from app.ephemeris.oem import load_oem
+from app.ephemeris.czml import outputs_czml
+from app.gmat.script import mission_script
 from app.missions import REPO_ROOT, load_mission
 from app.stars import read_catalog, stars_document
 
@@ -25,20 +26,11 @@ GMAT_OUTPUT_DIRS = {
 
 def mission_czml(mission_id: str, gmat_dir: Path) -> list[dict]:
     mission = load_mission(mission_id)
-    out_dir = gmat_dir / mission_id
-    satellites = [
-        SatelliteEphemerides(
-            key=s["key"],
-            label=s["label"],
-            color_rgba=tuple(s["color_rgba"]),
-            inertial=load_oem(out_dir / s["inertial_oem"]),
-            fixed=load_oem(out_dir / s["fixed_oem"]),
-            description=f"GMAT output: {s['inertial_oem']}, {s['fixed_oem']}",
-        )
-        for s in mission["visualization"]["satellites"]
-    ]
-    document = build_czml(f"{mission_id}: {mission['title']}", satellites)
-    return json.loads(document.to_json(indent=None))
+    return outputs_czml(
+        f"{mission_id}: {mission['title']}",
+        mission["visualization"]["satellites"],
+        gmat_dir / mission_id,
+    )
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -48,6 +40,9 @@ def main(argv: list[str] | None = None) -> None:
     czml.add_argument("mission")
     czml.add_argument("--source", choices=sorted(GMAT_OUTPUT_DIRS), default="reference")
     czml.add_argument("--out", type=Path, required=True)
+    script = sub.add_parser("script", help="render a mission's GMAT script from the template")
+    script.add_argument("mission")
+    script.add_argument("--out", type=Path, required=True)
     stars = sub.add_parser("stars", help="extract bright stars from the BSC5 catalog to JSON")
     stars.add_argument("--catalog", type=Path, required=True)
     stars.add_argument("--max-vmag", type=float, default=3.0)
@@ -59,6 +54,9 @@ def main(argv: list[str] | None = None) -> None:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(data, separators=(",", ":")))
         print(f"wrote {args.out} ({args.out.stat().st_size / 1e6:.2f} MB, {len(data)} packets)")
+    elif args.command == "script":
+        args.out.write_text(mission_script(load_mission(args.mission)), encoding="ascii")
+        print(f"wrote {args.out}")
     elif args.command == "stars":
         document = stars_document(read_catalog(args.catalog, args.max_vmag), args.max_vmag)
         args.out.parent.mkdir(parents=True, exist_ok=True)

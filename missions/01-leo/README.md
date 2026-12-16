@@ -100,7 +100,7 @@ make frontend   # GMAT の OEM から CZML を生成し、http://localhost:5173 
 |---|---|---|
 | 衛星の点、緯度・経度・高度 | `01-leo_*_Fixed.oem`（EarthFixed） | `FIXED` |
 | 1 周分の軌道の線 | `01-leo_*_ICRF.oem`（EarthICRF） | `INERTIAL` |
-| 地上軌跡（24 時間） | `01-leo_*_Fixed.oem` を WGS84 の緯度経度に変換したもの | — |
+| 地上軌跡 | `01-leo_*_Fixed.oem` を WGS84 の緯度経度に変換したもの | — |
 | 慣性系での速さ | ICRF の速度ベクトルの大きさ | CZML の独自プロパティ |
 | 3 等星までの星（173 個）と、2 等星までの星の名前 | GMAT ではなく Yale 輝星星表（BSC5）の J2000 位置 | ICRF の方向として描く |
 
@@ -132,6 +132,9 @@ make frontend   # GMAT の OEM から CZML を生成し、http://localhost:5173 
 6. **地球周回軌道を見る**
    - `EarthView` では、マウスのドラッグで視点を回転、ホイールで拡大縮小できます。
    - 赤（LeoSat）と緑（LeoSatTwoBody）の軌道面がずれていく様子を観察してください。これが J2 による歳差です。
+   - 背景には、GMAT に付属する星表の星が表示されます。消すときは、**Resources** タブで `EarthView` をダブルクリックし、左上の **Plot Option** にある **Enable Stars** のチェックを外して **OK** を押します。スクリプトでは `EarthView.EnableStars = Off` にします。
+   - **Star Options** では、表示する星の数や明るさの範囲を変えられます。
+   - R2026a の GUI は 3D 表示を OpenFramesInterface で描くため、星座線は表示されません。星の名前と合わせて見たいときは、Cesium の軌道表示（Mode B）を使ってください。
 7. **軌道周期を確認する**
    - **Mission** タブで `Propagate` コマンドを右クリックし、**Command Summary** を開きます。伝播を終えた時点の軌道要素と周期などが表示されます。
    - 結果を上の表と比べてください。
